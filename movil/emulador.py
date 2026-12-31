@@ -31,7 +31,11 @@ di(adb("shell", "cat /proc/meminfo | head -1"), adb("shell", "dumpsys package co
 adb("shell", "pm", "grant", ID, "android.permission.POST_NOTIFICATIONS"); abre(); foto("1")
 if True:
     pag = Pagina
-    m = pag(); ok("ayudante" in m.evaluate("document.body.innerText"), "la app abre"); ia = lambda: json.loads(m.evaluate("Movil.ia()")); di("IA:", ia())
+    REG = lambda n=6000: "\n".join(l[:230] for l in adb("logcat", "-d").splitlines() if any(k in l.lower() for k in ("litert", "cerebro", "ayudante", "tflite", "chromium", "webview", "anr", "fatal")))[-n:]
+    try: m = pag(); m.w.settimeout(40); m.evaluate("1+1"); m.w.settimeout(200)
+    except Exception as x:
+        ok(False, f"no contesta al abrir: {x}"); print(REG(9000)); adb("shell", "am", "force-stop", ID); abre(); foto("1b"); m = pag()
+    ok("ayudante" in m.evaluate("document.body.innerText"), "la app abre"); ia = lambda: json.loads(m.evaluate("Movil.ia()")); di("IA:", ia())
     m.evaluate("Movil.bajar(true)"); time.sleep(20); foto("2")
     while time.time() - T0 < 1500 and ia()["estado"] in ("bajando", "comprobando"): di(ia()["estado"], ia()["hecho"] // 10**6, "MB"); time.sleep(30)
     ok(ia()["estado"] == "lista", "la IA se ha bajado sola y es la buena: " + str(ia()))
@@ -50,4 +54,4 @@ if True:
     ok("minuto" not in habla("avísame en 1 minuto de llamar al plomero"), "aviso"); habla("sí"); foto("4"); di("avisos:", m.evaluate("Movil.recordatorios()"))
     adb("shell", "input", "keyevent", "HOME"); time.sleep(130); n = adb("shell", "dumpsys notification --noredact | grep -E 'android.(title|text)=' "); ok("plomero" in n, "el aviso salta con la app cerrada: " + n.replace("\n", " ")[:300]); adb("shell", "cmd", "statusbar", "expand-notifications"); time.sleep(2); foto("5"); adb("shell", "cmd", "statusbar", "collapse")
     adb("shell", "am", "force-stop", ID); abre(); m = pag(); ok("Wilkin" in m.evaluate("localStorage.getItem(KEY)"), "al cerrar y abrir no se pierde nada"); ok(ia()["estado"] == "lista", "la IA sigue ahí")
-di("registro:", "\n".join(l[:260] for l in adb("logcat", "-d").splitlines() if any(k in l.lower() for k in ("litert", "cerebro", "ayudante", "tflite", "unsatisfied")))[-5000:]); di("caidas:", adb("logcat", "-d", "-b", "crash")[-1500:]); print("EMULADOR:", "OK" if not mal else f"{mal} MAL"); sys.exit(bool(mal))
+di("registro:", REG()); di("caidas:", adb("logcat", "-d", "-b", "crash")[-1500:]); print("EMULADOR:", "OK" if not mal else f"{mal} MAL"); sys.exit(bool(mal))
