@@ -15,7 +15,7 @@ class Pagina:
         raise x
     def evaluate(self, js, a=None):
         self.n += 1; js = f"({js})({json.dumps(a)})" if a is not None else js
-        self.w.send(json.dumps(dict(id=self.n, method="Runtime.evaluate", params=dict(expression=js, returnByValue=True, awaitPromise=True, replMode=True))))
+        self.w.send(json.dumps(dict(id=self.n, method="Runtime.evaluate", params=dict(expression=js, returnByValue=True, awaitPromise=True))))
         while (r := json.loads(self.w.recv())).get("id") != self.n: pass
         r = r["result"]
         if "exceptionDetails" in r: raise RuntimeError(json.dumps(r["exceptionDetails"])[:400])
@@ -50,4 +50,4 @@ if True:
     ok("minuto" not in habla("avísame en 1 minuto de llamar al plomero"), "aviso"); habla("sí"); foto("4"); di("avisos:", m.evaluate("Movil.recordatorios()"))
     adb("shell", "input", "keyevent", "HOME"); time.sleep(130); n = adb("shell", "dumpsys notification --noredact | grep -E 'android.(title|text)=' "); ok("plomero" in n, "el aviso salta con la app cerrada: " + n.replace("\n", " ")[:300]); adb("shell", "cmd", "statusbar", "expand-notifications"); time.sleep(2); foto("5"); adb("shell", "cmd", "statusbar", "collapse")
     adb("shell", "am", "force-stop", ID); abre(); m = pag(); ok("Wilkin" in m.evaluate("localStorage.getItem(KEY)"), "al cerrar y abrir no se pierde nada"); ok(ia()["estado"] == "lista", "la IA sigue ahí")
-di("caidas:", adb("logcat", "-d", "-b", "crash")[-1500:]); print("EMULADOR:", "OK" if not mal else f"{mal} MAL"); sys.exit(bool(mal))
+di("registro:", "\n".join(l[:260] for l in adb("logcat", "-d").splitlines() if any(k in l.lower() for k in ("litert", "cerebro", "ayudante", "tflite", "unsatisfied")))[-5000:]); di("caidas:", adb("logcat", "-d", "-b", "crash")[-1500:]); print("EMULADOR:", "OK" if not mal else f"{mal} MAL"); sys.exit(bool(mal))

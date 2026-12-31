@@ -84,7 +84,7 @@ const JOSE={
     recordar:{cuando:"quiere que le avises o que no se le olvide algo",campos:"texto, cuando",ejemplos:[["avísame el lunes de comprar varilla",{texto:"comprar varilla",cuando:"el lunes"}]],
       ojo(x,t){if(!/\b(?:recuerda|recuerdame|recordar|avisa|avisame|acuerdame|no se me olvide)\b/.test(x))return null;return {texto:t.replace(/^.*?(?:recu[eé]rdame|av[ií]same|acu[eé]rdame|no se me olvide|av[ií]sa|recuerda)\s*/i,""),cuando:t}},
       hacer(d,t){
-        let que=limpia(d.texto,160).replace(/^(?:de|que) /,"")||limpia(t,160),pone=f=>{
+        let que=limpia(d.texto,160).replace(/^(?:en|dentro de) \S+ (?:minutos?|horas?|d[ií]as?|semanas?) /i,"").replace(/^(?:ma[ñn]ana|hoy|el \p{L}+)(?: a las? \d+(?::\d+)?)? (?=de |que )/iu,"").replace(/^(?:de|que) /,"")||limpia(t,160),pone=f=>{
           propone("Te aviso "+cuandoTexto(f)+": «"+que+"». ¿Sí?",()=>{let id="r"+uid();if(mv())mv().recordar(id,+f,"José, recuerda",que);return mv()?{t:"Hecho. Te aviso "+cuandoTexto(f)+(mv().hayAvisos()?".":", pero antes tienes que dejarme avisarte."),botones:[...(mv().hayAvisos()?[]:[["Permitir avisos",()=>mv().permisoAvisos(),"primary"]]),["Quitar aviso",()=>{mv().olvidar(id);dice("Aviso quitado.")}]]}:"Aquí no puedo avisarte: eso lo hace la app instalada en el teléfono."},"Sí, avísame")};
         let f=fecha(t)||fecha(d.cuando);if(f)return pone(f);
         pregunta("¿Cuándo te aviso?",d,r=>{let f=fecha(r)||fecha("a las "+r);if(!f)return false;pone(f)})

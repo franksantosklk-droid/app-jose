@@ -94,7 +94,7 @@ class Principal : Activity() {
         @JavascriptInterface fun bajar(conDatos: Boolean) = cerebro.baja(conDatos)
         @JavascriptInterface fun preguntar(id: Int, orden: String, texto: String) = turno.execute {
             val d = JSONObject().put("id", id)
-            try { d.put("texto", cerebro.pregunta(orden.take(12000), texto.take(3000))) } catch (x: Throwable) { d.put("error", x.message ?: x.javaClass.simpleName) }
+            try { d.put("texto", cerebro.pregunta(orden.take(12000), texto.take(3000))) } catch (x: Throwable) { android.util.Log.w("Cerebro", "falla", x); d.put("error", x.message ?: x.javaClass.simpleName) }
             avisa("respuesta", d)
         }
         @JavascriptInterface fun permisoAvisos() = runOnUiThread { if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 9) }

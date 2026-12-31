@@ -146,6 +146,7 @@ async function oye(t,hablado){
   if(AY.espera){
     let e=AY.espera;AY.espera=null;
     if(NO.test(x)||/^(nada|cancela)/.test(x))return rechaza();
+    if(SI.test(x)){AY.espera=e;return dice("Eso me falta para apuntarlo. Dímelo, o di «cancela».")}
     if(await e.sigue(t,e.datos)!==false)return
   }
   let d=null;

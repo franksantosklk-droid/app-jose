@@ -99,11 +99,12 @@ class Cerebro(private val c: Context) {
     }
 
     private fun arranca(): Engine {
+        val fallos = StringBuilder()
         for (b in listOf(Backend.GPU(), Backend.CPU())) {
             val m = Engine(EngineConfig(modelPath = archivo.path, backend = b, cacheDir = c.cacheDir.path))
-            try { m.initialize(); return m } catch (x: Throwable) { runCatching { m.close() } }
+            try { m.initialize(); return m } catch (x: Throwable) { fallos.append(b.javaClass.simpleName, ": ", x.message?.take(300) ?: x.javaClass.simpleName, ". "); android.util.Log.w("Cerebro", "no arranca", x); runCatching { m.close() } }
         }
-        throw IllegalStateException("La IA no arranca en este teléfono.")
+        throw IllegalStateException("La IA no arranca en este teléfono. $fallos")
     }
 
     @Synchronized fun suelta() { motor?.close(); motor = null }
