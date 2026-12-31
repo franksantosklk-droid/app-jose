@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "bien": true,
+ "mal": [],
+ "notas": [
+  "[  20s] ok  abre en la charla",
+  "[ 381s] ok  se baja su IA: Gemma 4 E2B",
+  "[ 391s] ok  10s Marta viene mañana a las 5 a cortarse => {\"accion\":\"cita\",\"cliente\":\"Marta\",\"servicio\":\"corte\",\"cuando\":\"mañana a las 5\"}",
+  "[ 397s] ok  5s quién viene mañana => {\"accion\":\"ver\",\"cuando\":\"mañana\"}",
+  "[ 403s] ok  6s apúntame a Luis => {\"accion\":\"cita\",\"cliente\":\"Luis\",\"servicio\":null,\"cuando\":null}",
+  "[ 403s] ok  la IA entiende 3 de 3 frases",
+  "[ 410s] -> Marta viene mañana a las 5 a cortarse => Cita de Marta mañana a las 5 de la tarde. ¿La apunto?",
+  "[ 418s] -> avísame en 1 minuto de regar las plantas => Te aviso hoy a las 4:59 de la tarde: «regar las plantas». ¿Sí?",
+  "[ 419s] -> sí => Hecho. Te aviso hoy a las 4:59 de la tarde.",
+  "[ 544s] ok  el aviso salta con la app cerrada",
+  "[ 556s] ok  al volver a abrir sigue lista",
+  "[ 556s] ok  sin cierres inesperados"
+ ]
+}
