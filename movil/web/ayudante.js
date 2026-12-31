@@ -101,6 +101,15 @@ function aOjo(app,t){
   return {accion:"otra"}
 }
 
+/* Donde las palabras son claras, mandan sobre la IA: quien paga a quien, y que se esta preguntando. */
+function ajusta(ia,ojo){
+  if(!ia)return ojo;
+  if(ojo.accion==="ver"&&(ia.accion==="ver"||ia.accion==="otra"||ia.accion==="recordar"))return {...ia,...ojo,de:ojo.de||ia.de||""};
+  if(ojo.accion==="pago"&&ia.accion==="cobro")return {...ojo,trabajador:ia.cliente||ojo.trabajador};
+  if(ojo.accion==="cobro"&&ia.accion==="pago")return {...ojo,cliente:ia.trabajador||ojo.cliente};
+  return ia
+}
+
 /* ---- la charla ---- */
 const mv=()=>typeof Movil==="undefined"?null:Movil;
 const estadoIA=()=>{try{return mv()?JSON.parse(mv().ia()):{estado:"sin"}}catch(e){return {estado:"sin"}}};
@@ -145,7 +154,7 @@ async function oye(t,hablado){
     try{d=leeIA(AY.app,await pideIA(ordenIA(AY.app),t))}catch(e){}
     AY.piensa=false
   }
-  d??=aOjo(AY.app,t);
+  d=ajusta(d,aOjo(AY.app,t));
   let h=AY.app.herramientas[d.accion];
   if(!h||/^(hola|buen|saludos|que tal|klk)\b/.test(x)&&x.length<30)return dice(/^(hola|buen|saludos|que tal|klk)/.test(x)?AY.app.saludo():AY.app.fuera);
   if(/^(gracias|muchas gracias)/.test(x))return dice("A ti. Aquí estoy.");
@@ -163,7 +172,7 @@ if(typeof window!=="undefined")window.alMovil=(que,d)=>{
 function barraIA(){
   let n=block("ay-ia"),pinta=()=>{
     if(!n.isConnected&&n.dataset.puesta)return clearInterval(r);n.dataset.puesta=1;
-    let e=estadoIA(),gb=x=>(x/1e9).toFixed(1).replace(".",",");
+    let e=estadoIA(),gb=x=>(x/1e9).toFixed(1);
     n.hidden=e.estado==="lista"||e.estado==="sin";if(n.hidden)return;
     let p=e.total?Math.floor(e.hecho/e.total*100):0;
     n.replaceChildren();
@@ -184,7 +193,7 @@ function charla(){
   pie.lastChild.setAttribute("aria-label",mv()?"Hablar":"Mensaje");
   let en=btn("➤",manda,"primary ay-en");en.setAttribute("aria-label","Enviar");pie.append(en);
   append(barraIA(),caja,pie);
-  if(!AY.charla.length)AY.app.bienvenida();else pintaCharla()
+  if(!AY.charla.length)AY.app.bienvenida();else{pintaCharla();setTimeout(()=>window.scrollTo(0,document.body.scrollHeight))}
 }
 function arrancaAyudante(app){
   AY.app=app;
@@ -197,4 +206,4 @@ function arrancaAyudante(app){
   }
   window.alVolver=()=>{if(!$("client").hidden||page!=="home"){go("home");return true}return false}
 }
-if(typeof module!=="undefined")module.exports={llano,numeros,cifra,fecha,cuandoTexto,busca,ordenIA,leeIA,aOjo,AY};
+if(typeof module!=="undefined")module.exports={ajusta,llano,numeros,cifra,fecha,cuandoTexto,busca,ordenIA,leeIA,aOjo,AY};

@@ -12,7 +12,7 @@ android {
         versionCode = ficha["version"] as Int
         versionName = ficha["version"].toString()
         manifestPlaceholders["nombre"] = ficha["nombre"] as String
-        ndk { abiFilters += "arm64-v8a" }
+        ndk { abiFilters += (System.getenv("ABIS") ?: "arm64-v8a").split(",") }
     }
     buildTypes { release { isMinifyEnabled = false } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

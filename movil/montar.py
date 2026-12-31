@@ -4,6 +4,7 @@ from pathlib import Path
 A = Path(__file__).parent; h = (A.parent / "index.html").read_text(encoding="utf-8")
 h = re.sub(r'<link rel="manifest"[^>]*>', "", h)
 h = re.sub(r"<script>[^<]*serviceWorker[\s\S]*?</script>", "", h)
+h = re.sub(r'<link[^>]*icono\.png[^>]*>', "", h)
 assert "serviceWorker" not in h, "queda el service worker"
 assert h.count('["home","Inicio"]') == 1
 h = h.replace('["home","Inicio"]', '["home","Charla"]')

@@ -6,6 +6,7 @@ for(let [t,q] of [["mañana a las 8",[1,1,8,0]],["el viernes",[1,1,8,0]],["el sa
 T("texto",a.cuandoTexto(new Date(2027,0,1,8),H),"mañana a las 8 de la mañana");
 let g=[{name:"Pedro Díaz"},{name:"Miguel"},{name:"Juan Carlos"},{name:"Juan Pérez"}],B=n=>a.busca(g,n).map(x=>x.name);T("b1",B("pedro"),["Pedro Díaz"]);T("b2",B("juan"),["Juan Carlos","Juan Pérez"]);T("b3",B("Migel"),["Miguel"]);T("b4",B("Rafael"),[]);T("b5",B("juan carlo"),["Juan Carlos"]);
 T("ia",a.leeIA(J,'```json\n{"accion":"pago","trabajador":"Pedro","importe":5000}\n```'),{accion:"pago",trabajador:"Pedro",importe:"5000"});T("ia2",a.leeIA(J,'{"accion":"de_ayuda","tema":"x"}').accion,"ayuda");T("ia3",a.leeIA(J,"hola"),null);T("ia4",a.leeIA(J,'{"accion":"borrar_todo"}'),null);
+let AJ=(t,ia)=>a.ajusta(ia,a.aOjo(J,t));T("aj1",AJ("hoy le aboné mil quinientos a Juan Carlos",{accion:"cobro",cliente:"Juan Carlos"}).accion,"pago");T("aj2",AJ("quien me falta por pagar a mi",{accion:"ver",que:"deudas",de:""}).que,"cobros");T("aj3",AJ("a quien le debo dinero",null).que,"deudas");T("aj4",AJ("le pagué 5,000 a Pedro",{accion:"pago",trabajador:"Pedro"}).trabajador,"Pedro");
 let n=v=>a.llano(v).replace(/(\d)[.,](?=\d{3})/g,"$1");
 for(let f of ["frases","frases2"]){let ok=0,l=require("../examen/"+f+".json");for(let [t,q] of l){let d=a.aOjo(J,t),m=Object.entries(q).filter(([k,v])=>k==="accion"?d.accion!==v:false);m.length?console.log("  a ojo falla:",t,"->",d.accion):ok++}console.log("Sin IA,",f+":",ok+"/"+l.length)}
 console.log(mal?mal+" MAL":"CUENTAS Y FECHAS OK");process.exit(mal?1:0)

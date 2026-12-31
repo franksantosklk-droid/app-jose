@@ -1,0 +1,39 @@
+"""En un Android simulado: instala, deja que la app se baje su IA y le habla como José. Todo real."""
+import json, subprocess, sys, time
+from playwright.sync_api import sync_playwright
+ID = json.load(open("movil/ficha.json"))["id"]; adb = lambda *a: subprocess.run(["adb", *a], capture_output=True, text=True).stdout.strip()
+T0 = time.time(); di = lambda *a: print(f"[{time.time()-T0:5.0f}s]", *a, flush=True); mal = 0
+def ok(c, n):
+    global mal; mal += not c; di("ok " if c else "MAL", n)
+def foto(n): open(f"/tmp/s/{n}.png", "wb").write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
+def abre():
+    adb("shell", "am", "start", "-W", "-n", f"{ID}/app.ayudante.Principal"); time.sleep(8); pid = adb("shell", "pidof", ID); adb("forward", "tcp:9333", f"localabstract:webview_devtools_remote_{pid}"); di("pid", pid); return pid
+di(adb("shell", "cat /proc/meminfo | head -1"), adb("shell", "dumpsys package com.google.android.webview | grep versionName"))
+adb("shell", "pm", "grant", ID, "android.permission.POST_NOTIFICATIONS"); abre(); foto("1")
+with sync_playwright() as p:
+    def pag():
+        for _ in range(20):
+            try: return p.chromium.connect_over_cdp("http://127.0.0.1:9333").contexts[0].pages[0]
+            except Exception as e: x = e; time.sleep(3)
+        raise x
+    m = pag(); ok("ayudante" in m.inner_text("body"), "la app abre"); ia = lambda: json.loads(m.evaluate("Movil.ia()")); di("IA:", ia())
+    m.evaluate("Movil.bajar(true)"); time.sleep(20); foto("2")
+    while time.time() - T0 < 1500 and ia()["estado"] in ("bajando", "comprobando"): di(ia()["estado"], ia()["hecho"] // 10**6, "MB"); time.sleep(30)
+    ok(ia()["estado"] == "lista", "la IA se ha bajado sola y es la buena: " + str(ia()))
+    def habla(t):
+        n = m.locator(".ay-m").count(); a = time.time(); m.evaluate("t=>{oye(t)}", t); time.sleep(1)
+        while m.evaluate("!!AY.piensa") and time.time() - a < 150: time.sleep(1)
+        time.sleep(.5); r = m.locator(".ay-m").last.inner_text().replace("\n", " "); di(f"JOSÉ: {t}  ->  ALFA ({time.time()-a:.0f}s): {r}"); return r
+    def crudo(t):
+        try: r = m.evaluate("t=>pideIA(ordenIA(AY.app),t).catch(e=>'FALLO '+e.message)", t)
+        except Exception as e: r = "FALLO " + str(e)[:200]
+        di("IA del teléfono:", t, "=>", r); return r
+    ok('"accion"' in crudo("ayer le di cuatro mil a Wilkin"), "la IA contesta dentro del teléfono")
+    if m.locator("text=Sí, avísame").count(): m.evaluate("[...document.querySelectorAll('.ay-m button')].at(-1).click()")
+    ok("Rosa" in habla("me salió un trabajo donde doña Rosa, un baño completo"), "obra"); habla("sí")
+    ok("4,000" in habla("ayer le di cuatro mil a Wilkin"), "pago"); foto("3"); ok("Apuntado" in habla("sí"), "guardado")
+    ok("3,400" in habla("se me fueron 3,400 en pintura para la casa de doña Rosa"), "gasto"); habla("sí"); ok("Wilkin" in habla("debo algo a Wilkin todavia?"), "consulta"); ok("Yo solo" in habla("qué carro me compro"), "se queda en su app")
+    ok("minuto" not in habla("avísame en 1 minuto de llamar al plomero"), "aviso"); habla("sí"); foto("4"); di("avisos:", m.evaluate("Movil.recordatorios()"))
+    adb("shell", "input", "keyevent", "HOME"); time.sleep(130); n = adb("shell", "dumpsys notification --noredact | grep -E 'android.(title|text)=' "); ok("plomero" in n, "el aviso salta con la app cerrada: " + n.replace("\n", " ")[:300]); adb("shell", "cmd", "statusbar", "expand-notifications"); time.sleep(2); foto("5"); adb("shell", "cmd", "statusbar", "collapse")
+    adb("shell", "am", "force-stop", ID); abre(); m = pag(); ok("Wilkin" in m.evaluate("localStorage.getItem(KEY)"), "al cerrar y abrir no se pierde nada"); ok(ia()["estado"] == "lista", "la IA sigue ahí")
+di("caidas:", adb("logcat", "-d", "-b", "crash")[-1500:]); print("EMULADOR:", "OK" if not mal else f"{mal} MAL"); sys.exit(bool(mal))
