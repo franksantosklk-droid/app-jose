@@ -19,7 +19,7 @@ jobs:
       - run: gradle assembleDebug --no-daemon
         working-directory: movil
         env: {ABIS: 'x86_64'}
-      - run: pip install playwright
+      - run: pip install websocket-client
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -28,6 +28,7 @@ jobs:
           ram-size: 7680M
           disk-size: 9000M
           cores: 4
+          profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: adb install -r movil/app/build/outputs/apk/debug/app-debug.apk && python3 movil/emulador.py
       - if: always()

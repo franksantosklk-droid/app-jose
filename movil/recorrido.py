@@ -41,6 +41,6 @@ with sync_playwright() as p:
     ok(m.evaluate("validDB(prepareData(JSON.parse(localStorage.getItem(KEY))))"), "los datos siguen valiendo para la app"); ok(m.evaluate("alfaPruebas().every(x=>x.ok??x.bien??x[1]??true)"), "cuentas de la app")
     for g in ("Obras", "Presup.", "Personal", "Gastos", "Charla"): m.click(f"#menu >> text={g}"); m.wait_for_timeout(120); ok(m.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), "cabe " + g)
     m.evaluate("exportData()"); ok(any("guardar JV-copia" in h for h in m.evaluate("HECHO")), "copia de seguridad por el telefono")
-    m.evaluate("EST={estado:'nada',hecho:0,total:24.8e8,wifi:true};localStorage.clear();"); q = x.new_page(); q.add_init_script(FALSO + "EST={estado:'nada',hecho:0,total:24.8e8,wifi:true};"); q.goto(P); q.wait_for_timeout(600); q.click("text=Instalar ayudante"); q.wait_for_timeout(300); ok("33 %" in q.inner_text(".ay-ia"), "instala su IA y cuenta cuanto lleva"); q.screenshot(path="/tmp/j0.png")
+    m.evaluate("EST={estado:'nada',hecho:0,total:24.8e8,wifi:true};localStorage.clear();"); q = x.new_page(); q.add_init_script(FALSO + "EST={estado:'nada',hecho:0,total:24.8e8,wifi:true};"); q.goto(P); q.wait_for_timeout(600); q.wait_for_timeout(1600); ok("33 %" in q.inner_text(".ay-ia"), "instala su IA y cuenta cuanto lleva"); q.screenshot(path="/tmp/j0.png")
     ok(not err, "sin errores " + str(err[:3]))
 print("\n" + (f"{len(mal)} MAL" if mal else "RECORRIDO OK")); sys.exit(bool(mal))

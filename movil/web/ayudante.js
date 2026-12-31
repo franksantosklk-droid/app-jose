@@ -182,10 +182,10 @@ function barraIA(){
       n.append(btn(e.hecho?"Seguir":"Instalar ayudante",()=>{if(e.wifi||confirm("No estás en wifi. Son "+gb(e.total-e.hecho)+" GB de tus datos. ¿Seguir?"))mv().bajar(!e.wifi);pinta()},"primary"))
     }
   },r=setInterval(pinta,1500);
-  setTimeout(pinta);return n
+  setTimeout(()=>{let e=estadoIA();if(e.estado==="nada"&&e.wifi)mv().bajar(false);pinta()});return n
 }
 function charla(){
-  let caja=block("ay-hilo"),texto=el("textarea");AY.caja=caja;texto.rows=1;texto.placeholder="Dime qué ha pasado hoy…";texto.setAttribute("aria-label","Mensaje para tu ayudante");
+  let caja=block("ay-hilo"),texto=el("textarea");AY.caja=caja;texto.rows=1;texto.placeholder="Dime…";texto.setAttribute("aria-label","Mensaje para tu ayudante");
   let manda=()=>{let t=texto.value;texto.value="";alto();oye(t)},alto=()=>{texto.style.height="auto";texto.style.height=Math.min(texto.scrollHeight,150)+"px"};
   texto.oninput=alto;texto.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();manda()}};
   let pie=block("ay-pie",texto);

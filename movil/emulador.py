@@ -1,6 +1,25 @@
 """En un Android simulado: instala, deja que la app se baje su IA y le habla como José. Todo real."""
-import json, subprocess, sys, time
-from playwright.sync_api import sync_playwright
+import json, subprocess, sys, time, urllib.request
+import websocket
+
+
+class Pagina:
+    """Habla con la pagina que hay dentro de la app."""
+    def __init__(self):
+        for _ in range(20):
+            try:
+                u = next(x for x in json.load(urllib.request.urlopen("http://127.0.0.1:9333/json", timeout=5)) if x["type"] == "page")["webSocketDebuggerUrl"]
+                self.w, self.n = websocket.create_connection(u, timeout=200, suppress_origin=True), 0
+                return
+            except Exception as e: x = e; time.sleep(3)
+        raise x
+    def evaluate(self, js, a=None):
+        self.n += 1; js = f"({js})({json.dumps(a)})" if a is not None else js
+        self.w.send(json.dumps(dict(id=self.n, method="Runtime.evaluate", params=dict(expression=js, returnByValue=True, awaitPromise=True, replMode=True))))
+        while (r := json.loads(self.w.recv())).get("id") != self.n: pass
+        r = r["result"]
+        if "exceptionDetails" in r: raise RuntimeError(json.dumps(r["exceptionDetails"])[:400])
+        return r["result"].get("value")
 ID = json.load(open("movil/ficha.json"))["id"]; adb = lambda *a: subprocess.run(["adb", *a], capture_output=True, text=True).stdout.strip()
 T0 = time.time(); di = lambda *a: print(f"[{time.time()-T0:5.0f}s]", *a, flush=True); mal = 0
 def ok(c, n):
@@ -10,26 +29,21 @@ def abre():
     adb("shell", "am", "start", "-W", "-n", f"{ID}/app.ayudante.Principal"); time.sleep(8); pid = adb("shell", "pidof", ID); adb("forward", "tcp:9333", f"localabstract:webview_devtools_remote_{pid}"); di("pid", pid); return pid
 di(adb("shell", "cat /proc/meminfo | head -1"), adb("shell", "dumpsys package com.google.android.webview | grep versionName"))
 adb("shell", "pm", "grant", ID, "android.permission.POST_NOTIFICATIONS"); abre(); foto("1")
-with sync_playwright() as p:
-    def pag():
-        for _ in range(20):
-            try: return p.chromium.connect_over_cdp("http://127.0.0.1:9333").contexts[0].pages[0]
-            except Exception as e: x = e; time.sleep(3)
-        raise x
-    m = pag(); ok("ayudante" in m.inner_text("body"), "la app abre"); ia = lambda: json.loads(m.evaluate("Movil.ia()")); di("IA:", ia())
+if True:
+    pag = Pagina
+    m = pag(); ok("ayudante" in m.evaluate("document.body.innerText"), "la app abre"); ia = lambda: json.loads(m.evaluate("Movil.ia()")); di("IA:", ia())
     m.evaluate("Movil.bajar(true)"); time.sleep(20); foto("2")
     while time.time() - T0 < 1500 and ia()["estado"] in ("bajando", "comprobando"): di(ia()["estado"], ia()["hecho"] // 10**6, "MB"); time.sleep(30)
     ok(ia()["estado"] == "lista", "la IA se ha bajado sola y es la buena: " + str(ia()))
     def habla(t):
-        n = m.locator(".ay-m").count(); a = time.time(); m.evaluate("t=>{oye(t)}", t); time.sleep(1)
+        a = time.time(); m.evaluate("t=>{oye(t)}", t); time.sleep(1)
         while m.evaluate("!!AY.piensa") and time.time() - a < 150: time.sleep(1)
-        time.sleep(.5); r = m.locator(".ay-m").last.inner_text().replace("\n", " "); di(f"JOSÉ: {t}  ->  ALFA ({time.time()-a:.0f}s): {r}"); return r
+        time.sleep(.5); r = m.evaluate("[...document.querySelectorAll('.ay-m')].at(-1).innerText").replace("\n", " "); di(f"JOSÉ: {t}  ->  ALFA ({time.time()-a:.0f}s): {r}"); return r
     def crudo(t):
         try: r = m.evaluate("t=>pideIA(ordenIA(AY.app),t).catch(e=>'FALLO '+e.message)", t)
         except Exception as e: r = "FALLO " + str(e)[:200]
         di("IA del teléfono:", t, "=>", r); return r
     ok('"accion"' in crudo("ayer le di cuatro mil a Wilkin"), "la IA contesta dentro del teléfono")
-    if m.locator("text=Sí, avísame").count(): m.evaluate("[...document.querySelectorAll('.ay-m button')].at(-1).click()")
     ok("Rosa" in habla("me salió un trabajo donde doña Rosa, un baño completo"), "obra"); habla("sí")
     ok("4,000" in habla("ayer le di cuatro mil a Wilkin"), "pago"); foto("3"); ok("Apuntado" in habla("sí"), "guardado")
     ok("3,400" in habla("se me fueron 3,400 en pintura para la casa de doña Rosa"), "gasto"); habla("sí"); ok("Wilkin" in habla("debo algo a Wilkin todavia?"), "consulta"); ok("Yo solo" in habla("qué carro me compro"), "se queda en su app")

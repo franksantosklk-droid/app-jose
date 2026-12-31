@@ -62,7 +62,7 @@ const JOSE={
       ojo(x,t){let de=SACA(x,/\b(?:a|de|con) (?!quien|mi\b)(?:la obra de |lo de )?(?:don |dona )?([a-z]+)[ ?.]*$/);
         if(/\bme (?:debe|deben|falta|faltan)\b|falta(?:n)? por (?:pagar|cobrar)|por cobrar/.test(x)&&!/\bdebo\b/.test(x))return {que:"cobros",de};
         if(/\bdebo\b/.test(x))return {que:"deudas",de};
-        if(/\b(?:gano|ganando|ganancia|ganado|dejando|beneficio)\b/.test(x))return {que:"ganancia",de};
+        if(/\b(?:ganando|ganancia|ganado|dejando|beneficio)\b|cuanto .*\bgano\b/.test(x))return {que:"ganancia",de};
         if(/\b(?:que|cuantas|cuales) obras?\b|obras (?:abiertas|tengo)/.test(x))return {que:"obras",de:""}},
       hacer(d,t){
         let q=llano(d.que)+" "+(["deuda","ganan","cobro","obra"].some(k=>llano(d.que).includes(k))?"":llano(t)),D=data(),de=limpia(d.de||d.obra||d.trabajador||d.cliente);
