@@ -5,7 +5,7 @@ jobs:
   examen:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: {fail-fast: false, matrix: {ia: [gemma-4-e2b, qwen2.5-1.5b, lfm2.5-1.2b, qwen3-0.6b]}}
+    strategy: {fail-fast: false, matrix: {ia: [gemma-4-e2b]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

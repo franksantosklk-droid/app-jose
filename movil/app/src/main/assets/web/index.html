@@ -1,0 +1,1790 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src data: blob:; form-action 'none'; base-uri 'none'"><meta name="alfa" content="jose-2fc25c5cc367"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="José Viscaino Construcci">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111113">
+<title>José Viscaino · Construcción</title>
+<style>
+:root{
+color-scheme:dark;
+--bg:#111113;
+--panel:#1c1c1f;
+--raised:#262629;
+--line:#403d38;
+--gold:#e7c589;
+--text:#f6e8ce;
+--muted:#c7bcaa;
+--danger:#ffac98
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;min-width:0;max-width:100%;color:inherit}
+button{cursor:pointer;min-height:48px;padding:12px 16px;border:1px solid var(--line);border-radius:13px;background:var(--raised);font-weight:650;touch-action:manipulation}
+button:hover{border-color:var(--gold)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.primary{background:linear-gradient(115deg,#f3d9a4,#d8ae67 67%,#edcb90);color:#241b0e;border-color:#e4c185;box-shadow:0 6px 23px #0003}
+.ghost{color:var(--gold);background:transparent;border-color:#79603d}
+.danger,.error{color:var(--danger)}
+.full{width:100%}
+h1,h2,h3,p{margin:0 0 12px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.15;letter-spacing:-.6px}
+h1{font-size:clamp(34px,6vw,48px)}
+h2{font-size:29px}
+h3{font-size:20px;line-height:1.35}
+.muted,small{font-size:16px;color:var(--muted)}
+.gold{color:var(--gold)}
+.kicker{font-size:16px;letter-spacing:1.5px;text-transform:uppercase;font-weight:650;color:var(--gold)}
+.wrap{max-width:960px;margin:auto;padding:20px}
+header{background:#161618;border-bottom:1px solid var(--line)}
+.row,.brand,.actions,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row,.line{justify-content:space-between}
+.row>*,.line>*,.brand>*{min-width:0}
+.brand{flex-wrap:nowrap}
+.mark{font:italic 32px Georgia,serif;letter-spacing:-4px;color:var(--gold);border:1px solid #a68a56;width:55px;height:55px;display:grid;place-items:center;flex:none;padding-right:6px;outline:1px solid #a68a5655;outline-offset:-5px}
+.name{font:24px/1.15 Georgia,serif}
+.name span{display:block;color:var(--gold);font:600 16px system-ui;letter-spacing:1.4px;margin-top:4px}
+main{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}
+.hero{position:relative;overflow:hidden;padding:38px 30px;margin:6px 0 22px;background:linear-gradient(115deg,#352d20,#1c1c20 85%);border:1px solid #75603d;border-radius:22px}
+.hero:after{content:"";position:absolute;inset:0 0 0 45%;background:repeating-linear-gradient(125deg,transparent 0 22px,#e6bd7315 22px 23px),repeating-linear-gradient(35deg,transparent 0 65px,#e6bd7310 65px 66px);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero h1{margin:13px 0 24px}
+.hero button{min-height:60px;font-size:20px}
+.card,.work{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}
+.card .card{background:#232326}
+.work{display:block;width:100%;text-align:left;font-weight:400}
+.work h3{margin:0}
+.work .line{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.work .money{font-size:21px}
+.grid,.shortcuts,.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.shortcuts button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:19px;background:var(--panel);text-align:left;font-size:18px}
+.shortcuts button:first-child{background:linear-gradient(125deg,#332b20,#222124);border-color:#80663c}
+.shortcuts small{font-weight:400}
+svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.shortcuts svg{width:31px;height:31px;color:var(--gold)}
+.section{margin:28px 0 12px}
+.section h2{margin:0}
+.actions{margin:16px 0;gap:10px}
+.actions button{flex:1 1 135px}
+label{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;color:var(--muted);font-size:16px;font-weight:550;min-width:0}
+input,select,textarea{width:100%;min-height:51px;background:#121214;border:1px solid #54514b;border-radius:11px;padding:12px;color:var(--text);font-size:18px}
+input[type=date],input[type=month]{appearance:none;min-width:0}
+input[aria-invalid=true]{border-color:var(--danger)}
+textarea{min-height:100px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#afa494}
+.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:18px 0 23px}
+.steps button{padding:10px 3px;font-size:16px}
+.active,.selected{color:var(--gold);background:#342c20;border-color:#a98851}
+.line{align-items:baseline;flex-wrap:nowrap}
+.line>:last-child{text-align:right}
+.money{font-variant-numeric:tabular-nums;font-weight:700}
+.summary{display:grid;gap:13px}
+.rule{border-top:1px solid var(--line);padding-top:14px}
+.big{font-size:clamp(23px,5vw,33px);line-height:1.25;flex-wrap:wrap}
+.big strong{margin-left:auto}
+.badge{color:var(--gold);background:#362d21;border:1px solid #635035;padding:4px 9px;border-radius:8px;font-size:16px}
+.notice,.empty{padding:16px;border-radius:14px;margin:14px 0;font-size:16px}
+.notice{background:#352b1e;border:1px solid #80613b;color:#f4d8a4}
+.empty{border:1px dashed #5b5141;text-align:center;color:var(--muted);padding:26px 16px}
+.private{border-top:2px solid #a98955}
+details{margin:12px 0}
+summary{cursor:pointer;color:var(--gold);padding:12px 0;min-height:48px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filters button{font-size:16px;padding:10px 12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#19191bf7;border-top:1px solid #494339;z-index:5;padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(16px)}
+#menu{display:flex;max-width:850px;margin:auto}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:11px 2px;background:none;border:0;border-radius:0;color:var(--muted);font-size:16px;font-weight:500;min-width:0}
+nav button.active{box-shadow:inset 0 2px var(--gold);background:#e5be7909}
+#toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#493922;color:#fae3b4;padding:14px 19px;border:1px solid #b28e56;border-radius:13px;z-index:20;width:max-content;max-width:92%;box-shadow:0 12px 30px #0008}
+[hidden]{display:none!important}
+#client{max-width:900px;margin:auto;padding:18px}
+.paper{background:#f4ead5;color:#29241e;padding:clamp(18px,5vw,50px);border-radius:5px;line-height:1.45}
+.paper .kicker,.paper .mark{color:#80571c}
+.paper .muted{color:#615545}
+.paper .rule{border-color:#bca77e}
+.dochead{border-bottom:2px solid #99743b;padding-bottom:20px;margin-bottom:24px}
+.docitem{padding:15px 0;border-bottom:1px solid #cdbfa3;break-inside:avoid}
+.docitem h3{font-size:18px;margin:0 0 6px}
+.total{background:#e8d9ba;padding:18px;margin-top:20px;break-inside:avoid}
+.contact{white-space:pre-line;margin-top:15px}
+.hint{font-size:16px;font-weight:400;color:var(--gold)}
+.fieldError{font-size:16px;font-weight:500;color:var(--danger)}
+.manual{border-top:2px solid #a98955}
+.manual h2{font-size:26px;margin-bottom:18px}
+.manual ol{margin:0;padding:0;list-style:none;counter-reset:paso}
+.manual li{counter-increment:paso;position:relative;padding:0 0 17px 45px;margin-bottom:17px;border-bottom:1px solid var(--line)}
+.manual li:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
+.manual li:before{content:counter(paso);position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;border:1px solid #8e713f;border-radius:50%;color:var(--gold);background:#342b1e;font-size:17px;font-weight:700}
+.manual li strong{display:block;color:var(--gold);font-size:18px;margin-bottom:5px}
+.manual li p{margin:0 0 5px}
+.manual li p:last-child{margin:0}
+.manual .notice{margin:18px 0 0}
+.work .row+.line{margin-top:14px}
+.work .line+.line{border-top:0;margin-top:0;padding-top:6px}
+.badge{white-space:nowrap}
+@media(min-width:700px){
+.wrap{padding:25px 32px}
+.hero{padding:43px}
+.hero button{width:auto;min-width:320px}
+.shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.docitem{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:center}
+}
+@media(max-width:500px){
+.wrap{padding:16px}
+.card,.work{padding:16px}
+.hero{padding:25px 18px}
+.name{font-size:21px}
+.name span{letter-spacing:.5px}
+.mark{width:46px;height:46px;font-size:28px}
+.brand{gap:9px}
+.shortcuts,.grid{gap:10px}
+.shortcuts button{padding:15px 12px;font-size:17px}
+#client{padding:10px}
+.paper .line,.work .line{flex-wrap:wrap;gap:8px}
+.paper .line>:last-child,.work .line>:last-child{margin-left:auto}
+nav button{font-size:16px}
+header button{padding:10px}
+}
+@media(max-width:400px){
+.grid{grid-template-columns:1fr}
+.hero h1{font-size:33px}
+.shortcuts button{font-size:16px}
+nav button{flex:1}
+nav button:nth-child(2){flex:1.2}
+nav button span{font-size:16px}
+}
+@media(max-width:360px){
+#menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button:nth-child(2){display:none}
+.steps{grid-template-columns:1fr}
+}
+@page{size:A4;margin:16mm}
+@media print{
+html,body{background:transparent!important;color:#29241e!important;margin:0;padding:0}
+body>*:not(#client),#client>*:not(.paper){display:none!important}
+#client:not([hidden]){display:block!important;max-width:none;padding:0;margin:0}
+#client[hidden]{display:none!important}
+.paper{background:#f4ead5!important;padding:0;border:0;font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.paper h1{font-size:26pt}
+.paper h2{font-size:18pt}
+.paper h3{font-size:12pt}
+.paper .muted,.paper .kicker,.paper .contact{font-size:10pt}
+.paper .docitem{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;padding:10px 0;break-inside:avoid}
+.paper .dochead,.paper .total,.paper .summary{break-inside:avoid}
+.paper h1,.paper h2,.paper h3,.paper .section{break-after:avoid}
+.paper .big{font-size:19pt}
+.paper .line{flex-wrap:nowrap}
+}
+</style>
+</head>
+<body>
+<header id="head">
+<div class="wrap row">
+<div class="brand"><div class="mark" aria-hidden="true">JV</div><div class="name">José Viscaino<span>CONSTRUCCIÓN</span></div></div>
+<div class="row"><button id="help" class="ghost">Ayuda</button><button id="settings" class="ghost" aria-label="Ajustes" title="Ajustes"></button></div>
+</div>
+</header>
+<div id="warning" class="wrap" hidden></div>
+<main id="app" class="wrap"></main>
+<nav id="nav" aria-label="Menú principal"><div id="menu"></div></nav>
+<section id="client" hidden></section>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const KEY="jv.construccion.local.v1";
+const defaults=()=>({version:1,settings:{name:"José Viscaino Construcción",contact:"",tax:"ITBIS",rate:"18",currency:"RD$"},works:[],jobs:[],workers:[],hours:[],payments:[],expenses:[],next:1});
+const statuses=["Borrador","Enviado","Aceptado","En marcha","Terminado"];
+const COUNT=["Aceptado","En marcha","Terminado"];
+const PHASES=["Obra completa","Piso","Escaleras","Plomería","Electricidad","Pañete"];
+const MODES=[["dia","Por día"],["hora","Por hora"],["trabajo","Por trabajo"]];
+const swap=s=>String(s??"").replace(/[.,]/g,c=>c==="."?",":".");
+const categories=["Materiales","Transporte","Herramientas","Gastos generales"];
+let db=defaults(),demo=null,isDemo=false,storageOK=true,corrupt=false;
+let page="home",current="",step=1,origin="jobs",context=null,timer;
+let search="",statusFilter="Todos",order="recent",filterJob="",filterMonth=today().slice(0,7);
+let helpReturn=null;
+
+function today(){
+let d=new Date();
+return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,12)}
+function data(){return isDemo?demo:db}
+function settings(){return data().settings}
+function job(){return data().jobs.find(j=>j.id===current)}
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function validDate(s){
+if(!/^\d{4}-\d\d-\d\d$/.test(s||""))return false;
+let d=new Date(s+"T12:00:00Z");
+return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===s
+}
+function dateText(s){return validDate(s)?s.split("-").reverse().join("/"):"Sin fecha"}
+
+function grouped(s){
+return /^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d{1,3})?$/.test(String(s??"").trim())
+}
+function decimal(v,d=2){
+let s=String(v??"").trim(),miles=grouped(s);
+s=swap(s);
+if(!s||s.length>30||!Number.isInteger(d)||d<0||d>3)return null;
+if(miles){
+s=s.replace(/\./g,"")
+}else{
+if(s.includes(".")&&s.includes(","))return null;
+if(/^\d+\.\d{3}$/.test(s))return null;
+}
+s=s.replace(",",".");
+if(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return null;
+let [a,b=""]=s.split(".");
+if(b.length>d)return null;
+let n=Number((a||"0")+b.padEnd(d,"0"));
+return Number.isSafeInteger(n)&&n<=1000000000000?n:null
+}
+function cents(v){return decimal(v,2)}
+function qty(v){return decimal(v,3)}
+function percent(v){let n=cents(v);return n!==null&&n<=1000000?n:null}
+function mul(a,b,d){
+if(![a,b,d].every(Number.isSafeInteger)||a<0||b<0||d<=0)return null;
+let n=(BigInt(a)*BigInt(b)+BigInt(Math.floor(d/2)))/BigInt(d);
+return n<=BigInt(Number.MAX_SAFE_INTEGER)?Number(n):null
+}
+function add(...values){
+let n=0;
+for(let x of values){
+if(!Number.isSafeInteger(x)||!Number.isSafeInteger(n+x))return null;
+n+=x
+}
+return n
+}
+function money(n,s=settings().currency){
+if(!Number.isSafeInteger(n))return "—";
+let a=Math.abs(n);
+return (n<0?"−":"")+s+" "+String(Math.floor(a/100)).replace(/\B(?=(\d{3})+(?!\d))/g,",")+"."+String(a%100).padStart(2,"0")
+}
+function formatted(n,d=3){
+if(!Number.isSafeInteger(n))return "—";
+let scale=10**d;
+let a=String(Math.floor(n/scale)).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+let b=String(n%scale).padStart(d,"0").replace(/0+$/,"");
+return a+(b?"."+b:"")
+}
+function num(v){return formatted(qty(v),3)}
+function hoursText(n){return formatted(n,3)}
+function calcLine(l){
+let q=qty(l.q),split=l.mode==="split",a=cents(split?l.mat:l.price),b=split?cents(l.labor):0;
+if(!q||a===null||b===null)return null;
+let unit=add(a,b),cost=mul(q,unit,1000),mat=split?mul(q,a,1000):0;
+if(cost===null||mat===null)return null;
+return {q,unit,cost,mat,labor:split?cost-mat:0,other:split?0:cost}
+}
+function calculate(j){
+let rows=j.lines.map(calcLine),good=rows.filter(Boolean),sum=k=>add(...good.map(r=>r[k]));
+let cost=sum("cost"),margin=percent(j.margin),rate=percent(j.rate);
+let profit=mul(cost,margin,10000),base=add(cost,profit);
+let extras=add(...j.extras.map(e=>cents(e.price))),sale=add(base,extras);
+let tax=mul(sale,rate,10000),total=add(sale,tax);
+let cumulative=0,previous=0;
+let selling=rows.map(r=>{
+if(!r||base===null)return null;
+cumulative+=r.cost;
+let rounded=cost?mul(cumulative,base,cost):0;
+if(rounded===null)return null;
+let value=rounded-previous;
+previous=rounded;
+return value
+});
+return {rows,cost,mat:sum("mat"),labor:sum("labor"),other:sum("other"),profit,base,extras,sale,tax,total,selling,valid:rows.every(Boolean)&&total!==null&&selling.every(x=>x!==null)}
+}
+function hourCost(h){
+let q=qty(h.hours);
+return q?mul(q,cents(h.rate),1000):null
+}
+function actualCosts(j,d){
+let hs=d.hours.filter(h=>h.job===j.id),es=d.expenses.filter(e=>e.job===j.id);
+let labor=add(...hs.map(hourCost)),expenses=add(...es.map(e=>cents(e.amount))),total=add(labor,expenses),hours=add(...hs.map(h=>qty(h.hours))),sale=calculate(j).sale;
+return {labor,expenses,total,hours,result:sale===null||total===null?null:sale-total}
+}
+function workTotals(w,d){
+let jobs=d.jobs.filter(j=>j.work===w.id),on=jobs.filter(j=>COUNT.includes(j.status)),off=jobs.filter(j=>!COUNT.includes(j.status));
+let calc=on.map(j=>calculate(j)),real=jobs.map(j=>actualCosts(j,d));
+let general=add(...d.expenses.filter(e=>e.job==="w:"+w.id).map(e=>cents(e.amount)));
+let labor=add(...real.map(a=>a.labor)),bought=add(general,...real.map(a=>a.expenses)),cost=add(labor,bought);
+let sale=add(...calc.map(c=>c.sale)),tax=add(...calc.map(c=>c.tax)),total=add(sale,tax);
+let pending=add(...off.filter(ready).map(j=>calculate(j).total)),early=add(...off.map(j=>actualCosts(j,d).total));
+return {jobs,on,off,general,labor,bought,cost,sale,tax,total,pending,early,profit:sale===null||cost===null?null:sale-cost}
+}
+function balance(w,d){
+let earned=add(...d.hours.filter(h=>h.worker===w.id).map(hourCost)),paid=add(...d.payments.filter(p=>p.worker===w.id).map(p=>cents(p.amount)));
+return {earned,paid,due:earned===null||paid===null?null:earned-paid}
+}
+function daysSince(s){return validDate(s)?Math.round((Date.parse(today()+"T12:00:00Z")-Date.parse(s+"T12:00:00Z"))/86400000):0}
+function overdue(d){return d.jobs.filter(j=>j.status==="Enviado"&&daysSince(j.sent)>7)}
+function aiQty(t){
+t=String(t||"").replace(/\s/g,"");
+let m=t.match(/^\d[\d.,]*/);
+if(!m)return "";
+let v=m[0].replace(/[.,]+$/,"");
+let n=qty(v);
+if(n===null)n=qty(swap(v));
+return n?formatted(n,3):""
+}
+function readDraft(text){
+let out=[];
+for(let raw of String(text||"").slice(0,60000).split(/\r?\n/)){
+let t=raw.replace(/[*`_#>]/g,"").replace(/^\s*(?:[-•–—]|\d{1,3}[.)]\s)\s*/,"").trim().replace(/^\||\|$/g,"").trim();
+if(!t||/^[\s|:\-=]+$/.test(t))continue;
+let p=t.split(/\s*[|\t;]\s*/),desc=p[0].trim();
+if(p.length===1){
+let m=t.match(/^(.{3,}?)\s*[:,–—-]\s*(\d[\d.,]*)\s*([^\d\s,.;][^\s,.;]{0,11}\.?)\s*$/);
+if(!m)continue;
+p=[m[1],m[2],m[3]];desc=m[1].trim()
+}
+if(/^(descripci[oó]n|partida|trabajo|concepto)$/i.test(desc)||!/[\p{L}]/u.test(desc)||/^falta$/i.test(desc))continue;
+let unit=(p[2]||"").trim();
+out.push({desc:desc.slice(0,200),q:/falta/i.test(p[1]||"")?"":aiQty(p[1]),unit:/^falta$/i.test(unit)||!unit?"ud":unit.slice(0,20)});
+if(out.length===80)break
+}
+return out
+}
+function hideClient(text,j){
+let t=String(text||"");
+for(let v of [j.client,j.phone,j.address]){
+v=(v||"").trim();
+if(v.length>2)t=t.split(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i")).join("(cliente)")
+}
+return t.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"(correo)").replace(/\+?\d(?:[ ().-]?\d){8,}/g,"(teléfono)")
+}
+function aiText(j){
+return "Eres ayudante de un constructor en República Dominicana. Convierte lo que cuento en partidas de presupuesto.\n\nReglas:\n- Contesta SOLO con las partidas, una por línea, sin títulos ni explicaciones.\n- Cada línea así: descripción | cantidad | unidad\n- Ejemplo: Colocar cerámica en el piso | 40 | m²\n- No inventes medidas ni cantidades. Si falta un dato, escribe: falta\n- No pongas precios.\n- Decimales con punto y sin separar los miles.\n\nLo que hay que hacer:\n"+hideClient(j.story,j).trim()
+}
+function alfaPruebas(){
+let a=[],test=(nombre,bien)=>a.push({nombre,bien:!!bien});
+let l=(q,price)=>({q,price,mode:"direct"});
+let budget=(lines,margin,rate,extras=[])=>calculate({lines,margin,rate,extras});
+test("Coma decimal",cents("8.50")===850);
+test("Punto decimal",cents("7,50")===750);
+test("Cantidad decimal",calcLine(l("2.5","22")).cost===5500);
+let A=budget([l("20","8.50"),l("3","20")],"0","21");
+test("Base 230 e impuesto 48.30",A.base===23000&&A.tax===4830&&A.total===27830);
+let B=budget([l("1","55"),l("2.5","22"),l("4","7.50")],"0","10");
+test("Base 140 e impuesto 14",B.base===14000&&B.tax===1400&&B.total===15400);
+test("Precio cero",budget([l("1","0")],"15","21").total===0);
+test("Redondeo de medio céntimo",calcLine(l("0.5","0.01")).cost===1);
+test("Cantidad grande",calcLine(l("100000","125.99")).cost===1259900000);
+test("Datos mal escritos",cents("-1")===null&&cents("12x")===null&&qty("")===null&&cents("1.2,3")===null);
+test("Cantidad cero inválida",calcLine(l("0","12"))===null);
+test("Beneficio sobre coste",budget([l("1","100")],"20","21").total===14520);
+let C=budget([l("1","0.01"),l("1","0.01"),l("1","0.01")],"50","0");
+test("Reparto de céntimos",add(...C.selling)===5);
+test("Desglose sin duplicar coste",calcLine({q:"2",mode:"split",mat:"8",labor:"12",price:"100"}).cost===4000);
+test("Horas y tarifa",hourCost({hours:"7.5",rate:"16.20"})===12150);
+let D=budget([l("2","50")],"20","10",[{price:"30"}]);
+test("Extras e impuesto",D.base===12000&&D.extras===3000&&D.tax===1500&&D.total===16500);
+let E=actualCosts({id:"a",lines:[l("1","100")],margin:"20",rate:"21",extras:[]},{hours:[{job:"a",hours:"2",rate:"15"}],expenses:[{job:"a",amount:"25"},{job:"b",amount:"10"}]});
+test("Resultado sin duplicar gastos",E.total===5500&&E.result===6500);
+test("Redondeo del impuesto",budget([l("1","0.05")],"0","10").tax===1);
+test("Porcentaje incorrecto",percent("2a")===null&&percent("-10")===null);
+test("1,500 significa mil quinientos",qty("1,500")===1500000&&cents("1,500")===150000);
+test("Miles y centavos",cents("1,500.25")===150025);
+test("Varios grupos de miles",qty("1,500,000")===1500000000);
+test("Decimales con punto",qty("1.5")===1500&&qty("0.125")===125&&qty("1.500")===1500);
+test("Miles en una partida",calcLine(l("1,500","2")).cost===300000);
+test("Separadores incorrectos",qty("1,50,0")===null&&cents("1,500.999")===null&&qty("1500,123")===null);
+test("Importe excesivo rechazado",cents("999999999999999999")===null);
+test("Pesos bien escritos",money(5000000,"RD$")==="RD$ 50,000.00"&&formatted(2500,3)==="2.5");
+let base={margin:"0",rate:"0",extras:[],client:"Ana",address:"Calle",number:"1",date:"2026-01-01",phase:"Piso"};
+let ln=p=>[{desc:"x",unit:"ud",q:"1",price:p,mode:"direct"}];
+let T={works:[{id:"o"}],jobs:[{...base,id:"a",work:"o",status:"Aceptado",lines:ln("50,000")},{...base,id:"b",work:"o",status:"Enviado",sent:"2026-01-01",lines:ln("30,000")}],hours:[{worker:"w",job:"a",hours:"5",rate:"2,000"}],payments:[],expenses:[{job:"a",amount:"20,000"}]};
+let W=workTotals(T.works[0],T);
+test("Obra: solo suma lo aceptado",W.sale===5000000&&W.pending===3000000);
+test("Obra: coste y ganancia",W.cost===3000000&&W.profit===2000000);
+test("Trabajador: se le debe",balance({id:"w"},T).due===1000000);
+T.payments.push({worker:"w",amount:"4,000"});
+test("Pagar no cambia el coste",balance({id:"w"},T).due===600000&&workTotals(T.works[0],T).cost===3000000);
+T.expenses.push({job:"w:o",amount:"1,000"});
+test("Gasto general de la obra",workTotals(T.works[0],T).cost===3100000);
+test("Aviso a los 7 días",overdue(T).length===1);
+let D1=readDraft("Aquí tienes:\n```\n| Descripción | Cantidad | Unidad |\n|---|---|---|\n| **Colocar cerámica** | 40,5 | m² |\n1. Pañete de paredes | 1200 | m²\n- Punto de luz | falta | falta\nPintura: 30 m2\n```\nEspero que ayude");
+test("Leer el borrador de la IA",D1.length===4&&D1[0].q==="40.5"&&D1[1].q==="1,200"&&D1[2].q===""&&D1[2].unit==="ud"&&D1[3].unit==="m2");
+test("El cliente no va a la IA",!/Ana|809/.test(hideClient("Piso para Ana, 809-555-1234, 40 metros",{client:"Ana",phone:"",address:""})));
+let old=prepareData({version:1,settings:{name:"J",contact:"",tax:"IVA",rate:"21",currency:"€"},jobs:[{id:"z",number:"1",client:"Eva",phone:"",address:"Sol",date:"2026-01-01",margin:"7,5",rate:"21",tax:"IVA",currency:"€",status:"Entregado",extras:[],lines:[{id:"l",desc:"d",unit:"m",q:"1.500",mode:"direct",price:"2,50",mat:"",labor:""}]}],workers:[{id:"w",name:"P",rate:"16,20"}],hours:[{id:"h",worker:"w",job:"z",date:"2026-01-01",hours:"7,5",rate:"16,20"}],expenses:[],next:2,numberFormat:2});
+test("Los datos de antes se conservan",validDB(old)&&calculate(old.jobs[0]).cost===375000&&old.jobs[0].status==="Enviado"&&old.works.length===1&&hourCost(old.hours[0])===12150);
+return a
+}
+window.alfaPruebas=alfaPruebas;
+
+function locked(j){return COUNT.includes(j.status)}
+function ready(j){
+return !!(j.client.trim()&&j.address.trim()&&j.number.trim()&&validDate(j.date)&&(j.phase===undefined||j.phase.trim())&&j.lines.length&&j.lines.every(l=>l.desc.trim()&&l.unit.trim())&&calculate(j).valid)
+}
+function validDB(x){
+if(!x||x.version!==1||!["works","jobs","workers","hours","payments","expenses"].every(k=>Array.isArray(x[k])))return false;
+let strings=(o,ks)=>o&&ks.every(k=>typeof o[k]==="string");
+if(!strings(x.settings,["name","contact","tax","rate","currency"])||!x.settings.name.trim()||!x.settings.tax.trim()||!x.settings.currency.trim()||percent(x.settings.rate)===null||!Number.isSafeInteger(x.next)||x.next<1)return false;
+let validLines=ls=>Array.isArray(ls)&&ls.every(l=>strings(l,["id","desc","unit","q","mode","price","mat","labor"])&&["direct","split"].includes(l.mode));
+let head=j=>strings(j,["number","client","phone","address","date","margin","rate","tax","currency"])&&validLines(j.lines);
+if(!x.works.every(w=>strings(w,["id","client","phone","address"])&&w.id))return false;
+if(!x.jobs.every(j=>head(j)&&strings(j,["id","status","work","phase","sent","story"])&&x.works.some(w=>w.id===j.work)&&(!j.sent||validDate(j.sent))&&j.id&&statuses.includes(j.status)&&Array.isArray(j.extras)&&j.extras.every(e=>strings(e,["id","desc","date","price"])&&e.desc.trim()&&validDate(e.date)&&cents(e.price)!==null)&&(!j.original||head(j.original)&&ready({...j.original,extras:[]}))&&(!locked(j)||ready(j))))return false;
+if(!x.workers.every(w=>strings(w,["name","id","rate","mode"])&&MODES.some(m=>m[0]===w.mode)&&w.id&&w.name.trim()&&cents(w.rate)!==null))return false;
+if(!x.payments.every(p=>strings(p,["id","worker","date","amount","note"])&&validDate(p.date)&&cents(p.amount)&&x.workers.some(w=>w.id===p.worker)))return false;
+if(!x.hours.every(h=>strings(h,["id","worker","job","date","hours","rate","unit"])&&MODES.some(m=>m[0]===h.unit)&&validDate(h.date)&&hourCost(h)!==null&&x.workers.some(w=>w.id===h.worker)&&x.jobs.some(j=>j.id===h.job)))return false;
+if(!x.expenses.every(e=>strings(e,["id","job","date","concept","category","amount"])&&validDate(e.date)&&e.concept.trim()&&categories.includes(e.category)&&cents(e.amount)!==null&&(!e.job||x.jobs.some(j=>j.id===e.job)||x.works.some(w=>"w:"+w.id===e.job))))return false;
+return ["works","jobs","workers","hours","payments","expenses"].every(k=>new Set(x[k].map(o=>o.id)).size===x[k].length)
+}
+
+function prepareData(x){
+if(!x||typeof x!=="object"||x.numberFormat===3)return x;
+if(x.numberFormat!==2)oldThousands(x);
+let arr=k=>Array.isArray(x[k])?x[k].filter(o=>o&&typeof o==="object"):[];
+let fix=(o,ks)=>{if(o)for(let k of ks)if(typeof o[k]==="string")o[k]=swap(o[k])};
+fix(x.settings,["rate"]);
+if(!Array.isArray(x.works))x.works=[];
+if(!Array.isArray(x.payments))x.payments=[];
+for(let j of arr("jobs")){
+for(let o of [j,j.original])if(o){fix(o,["margin","rate"]);if(Array.isArray(o.lines))o.lines.forEach(l=>fix(l,["q","price","mat","labor"]))}
+if(Array.isArray(j.extras))j.extras.forEach(e=>fix(e,["price"]));
+if(j.status==="Entregado"){j.status="Enviado";j.sent=j.date}
+j.sent??="";j.story??="";j.phase??="Obra completa";
+if(!j.work){j.work="o"+j.id;x.works.push({id:j.work,client:j.client??"",phone:j.phone??"",address:j.address??""})}
+}
+for(let w of arr("workers")){fix(w,["rate"]);w.mode??="hora"}
+for(let h of arr("hours")){fix(h,["hours","rate"]);h.unit??="hora"}
+for(let e of arr("expenses"))fix(e,["amount"]);
+x.numberFormat=3;
+return x
+}
+function oldThousands(x){
+let convert=v=>typeof v==="string"&&/^\d+\.\d{3}$/.test(v.trim())?v.trim().replace(".",","):v;
+if(Array.isArray(x.jobs))for(let j of x.jobs){
+for(let record of [j,j?.original]){
+if(Array.isArray(record?.lines))for(let l of record.lines){
+if(l)l.q=convert(l.q)
+}
+}
+}
+if(Array.isArray(x.hours))for(let h of x.hours){if(h)h.hours=convert(h.hours)}
+}
+db.numberFormat=3;
+try{
+let raw=localStorage.getItem(KEY);
+if(raw!==null&&raw!==""){
+try{
+let x=prepareData(JSON.parse(raw));
+if(validDB(x))db=x;else corrupt=true
+}catch(e){corrupt=true}
+}
+if(!corrupt){
+localStorage.setItem(KEY+".check","1");
+localStorage.removeItem(KEY+".check")
+}
+}catch(e){storageOK=false}
+function save(){
+if(isDemo)return;
+if(!corrupt){
+try{
+db.numberFormat=3;
+localStorage.setItem(KEY,JSON.stringify(db));
+storageOK=true
+}catch(e){storageOK=false}
+}
+warning()
+}
+function update(j){j.updated=Date.now();save()}
+function el(tag,cl="",text){
+let n=document.createElement(tag);
+if(cl)n.className=cl;
+if(text!==undefined)n.textContent=text;
+return n
+}
+function block(cl,...children){let n=el("div",cl);n.append(...children);return n}
+function btn(t,fn,cl=""){let b=el("button",cl,t);b.type="button";b.onclick=fn;return b}
+function title(t){return el("h1","",t)}
+function card(...c){return block("card",...c)}
+function actions(...c){return block("actions",...c)}
+function line(t,v,cl=""){return block("line "+cl,el("span","",t),el("strong","money",v))}
+function section(t,...c){return block("row section",el("h2","",t),...c)}
+function append(...c){$("app").append(...c)}
+function field(t,value,change,o={}){
+let label=el("label","",t),i=el(o.area?"textarea":o.options?"select":"input");
+if(o.options){
+for(let item of o.options){
+let [v,n]=Array.isArray(item)?item:[item,item],opt=el("option","",n);
+opt.value=v;i.append(opt)
+}
+}else if(!o.area)i.type=o.type||"text";
+if(o.numeric)i.inputMode="decimal";
+if(o.placeholder)i.placeholder=o.placeholder;
+if(o.autocomplete)i.autocomplete=o.autocomplete;
+i.value=value??"";
+let feedback=el("span","hint");
+feedback.hidden=true;
+function check(){
+if(!o.numeric)return;
+let s=i.value.trim();
+let parser=o.quantity?qty:o.percentage?percent:cents;
+let n=parser(s);
+feedback.hidden=true;
+feedback.textContent="";
+i.removeAttribute("aria-invalid");
+if(!s)return;
+if(n===null||(o.positive&&n===0)){
+feedback.className="fieldError";
+feedback.hidden=false;
+i.setAttribute("aria-invalid","true");
+if(n===0&&o.positive)feedback.textContent="Escribe un número mayor que cero.";
+else feedback.textContent=o.quantity?"Los miles con coma y los decimales con punto. Ejemplos: 1,500 o 2.75.":"Los miles con coma y los centavos con punto. Ejemplo: 1,500.25.";
+}else if(grouped(s)){
+feedback.className="hint";
+feedback.hidden=false;
+feedback.textContent="Se entiende como "+formatted(n,o.quantity?3:2)+" · "+"la coma separa miles.";
+}else if(o.quantity&&/^\d{1,3}\.\d{3}$/.test(s)){
+feedback.className="hint";
+feedback.hidden=false;
+feedback.textContent="Se entiende como "+formatted(n,3)+". Para miles usa la coma: "+s.replace(".",",")+"."
+}
+}
+i.addEventListener(o.options?"change":"input",()=>{check();change(i.value,i)});
+label.append(i);
+if(o.numeric){label.append(feedback);check()}
+return label
+}
+function icon(name){
+let paths={
+home:"M3 11 12 3l9 8v10h-6v-7H9v7H3Z",
+preventivos:"M6 3h9l4 4v14H5V3h1M14 3v5h5M8 12h8M8 16h5",
+jobs:"M3 21h18M5 21V8l7-5 7 5v13M9 21v-8h6v8M3 9l9-7 9 7",
+people:"M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 4a4 4 0 0 1 0 7M17 14a5 5 0 0 1 5 5v2",
+expenses:"M5 3h14v18l-3-2-4 2-4-2-3 2ZM8 8h8M8 12h8M8 16h4",
+settings:"M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6"
+};
+let s=document.createElementNS("http://www.w3.org/2000/svg","svg"),p=document.createElementNS(s.namespaceURI,"path");
+s.setAttribute("viewBox","0 0 24 24");
+s.setAttribute("aria-hidden","true");
+p.setAttribute("d",paths[name]);s.append(p);
+return s
+}
+function toast(t){
+clearTimeout(timer);
+$("toast").textContent=t;
+$("toast").hidden=false;
+timer=setTimeout(()=>$("toast").hidden=true,4200)
+}
+function warning(){
+let w=$("warning");
+w.replaceChildren();
+w.hidden=!isDemo&&storageOK&&!corrupt;
+if(isDemo){
+w.append(block("notice",el("strong","","EJEMPLO · Datos ficticios"),el("p","","Tus obras están separadas de esta demostración."),actions(btn("Salir del ejemplo",exitDemo,"ghost"),btn("Eliminar ejemplo",()=>{if(confirm("¿Eliminar los datos del ejemplo?")){exitDemo();demo=null}},"danger"))))
+}else if(corrupt||!storageOK){
+w.append(block("notice",el("p","",corrupt?"Los datos anteriores no se pueden leer. Se conservan sin cambios.":"Este navegador no permite guardar los cambios."),el("p","","Guarda una copia antes de cerrar."),btn("Guardar una copia",exportData,"ghost")))
+}
+}
+function go(p,id,st){
+if(p==="help"&&page!=="help"){
+helpReturn={page,current,step,origin,scroll:window.scrollY,demo:isDemo};
+}
+page=p;
+if(id!==undefined)current=id;
+if(st)step=st;
+render();
+window.scrollTo(0,0)
+}
+function render(){
+$("client").hidden=true;
+$("client").replaceChildren();
+for(let id of ["app","head","nav"])$(id).hidden=false;
+$("app").replaceChildren();
+$("toast").hidden=true;
+warning();
+let menu=$("menu");
+menu.replaceChildren();
+for(let [p,t] of [["home","Charla"],["preventivos","Presup."],["jobs","Obras"],["people","Personal"],["expenses","Gastos"]]){
+let active=page===p||p==="preventivos"&&(page==="edit"||page==="copy"||page==="detail"&&origin==="preventivos")||p==="jobs"&&(page==="work"||page==="detail"&&origin==="jobs");
+let b=btn("",()=>go(p),active?"active":"");
+if(active)b.setAttribute("aria-current","page");
+if(p==="preventivos")b.setAttribute("aria-label","Presupuestos");
+b.append(icon(p),el("span","",t));
+menu.append(b)
+}
+({home,preventivos:()=>listing(true),jobs:worksList,work:workPage,copy:copyPage,edit,detail,people,expenses,settings:settingsPage,help:helpPage}[page]||home)()
+}
+function freshLine(){return {id:uid(),desc:"",unit:"ud",q:"",price:"",mat:"",labor:"",mode:"direct"}}
+function nextNumber(d){
+let n;
+do{n=new Date().getFullYear()+"-"+String(d.next++).padStart(3,"0")}while(d.jobs.some(j=>j.number===n));
+return n
+}
+function resetSearch(){search="";statusFilter="Todos";order="recent"}
+function create(w){
+let d=data(),s=settings(),nueva=!w||!w.id;
+if(nueva){w={id:uid(),client:"",phone:"",address:""};d.works.unshift(w)}
+let j={id:uid(),work:w.id,phase:nueva?"Obra completa":"",sent:"",story:"",number:nextNumber(d),client:w.client,phone:w.phone,address:w.address,date:today(),margin:"0",rate:s.rate,tax:s.tax,currency:s.currency,lines:[freshLine()],extras:[],status:"Borrador",updated:Date.now()};
+d.jobs.unshift(j);
+origin=nueva?"preventivos":"jobs";
+resetSearch();
+save();
+go("edit",j.id,1)
+}
+function jobName(j){return j.client.trim()||j.address.trim()||"Presupuesto "+j.number}
+function jobLabel(id){
+if(String(id).startsWith("w:")){let w=data().works.find(w=>"w:"+w.id===id);return w?workName(w)+" · Gasto general":"Sin obra"}
+let j=data().jobs.find(j=>j.id===id);
+return j?jobName(j)+" · "+(j.phase||"Fase sin elegir"):"Sin obra"
+}
+function workName(w){return w.client.trim()||w.address.trim()||"Obra sin nombre"}
+function phaseName(j){return j.phase.trim()||"Fase sin elegir"}
+function late(d){
+let l=overdue(d);
+if(!l.length)return;
+let box=block("notice",el("strong","",l.length===1?"Un presupuesto lleva más de 7 días sin respuesta":l.length+" presupuestos llevan más de 7 días sin respuesta"));
+for(let j of l.slice(0,5))box.append(btn(jobName(j)+" · "+phaseName(j)+" · hace "+daysSince(j.sent)+" días",()=>{origin="preventivos";go("detail",j.id)},"ghost full"));
+[...box.querySelectorAll("button")].forEach(b=>b.style.marginTop="10px");
+append(box)
+}
+function recentWorks(){
+let d=data(),t=w=>Math.max(0,...d.jobs.filter(j=>j.work===w.id).map(j=>j.updated||0));
+return [...d.works].sort((a,b)=>t(b)-t(a))
+}
+function workCard(w){
+let t=workTotals(w,data()),cur=t.jobs[0]?.currency,m=n=>money(n,cur),n=t.jobs.length;
+let doing=t.jobs.filter(j=>j.status==="En marcha").length,all=n&&t.jobs.every(j=>j.status==="Terminado");
+let b=btn("",()=>go("work",w.id),"work");
+b.append(block("row",el("h3","",workName(w)),el("span","badge",all?"Terminada":doing?"En marcha":t.on.length?"Aceptada":"Sin aceptar")),el("div","muted",(w.client.trim()&&w.address.trim()?w.address+" · ":"")+(n===1?"1 presupuesto":n+" presupuestos")));
+if(t.on.length)b.append(block("line",el("span","muted","Tu ganancia"),el("strong","money "+(t.profit<0?"error":"gold"),m(t.profit))));
+else b.append(block("line",el("span","muted","Presupuestado"),el("strong","money gold",t.pending?m(t.pending):"En preparación")));
+return b
+}
+function worksList(){
+append(title("Mis obras"),btn("＋ Nueva obra",()=>create(),"primary full"));
+let list=block(""),q=field("Buscar",search,v=>{search=v;draw()},{type:"search",placeholder:"Cliente o dirección"});
+function draw(){
+list.replaceChildren();
+let all=recentWorks(),l=all.filter(w=>normalize([w.client,w.address,...data().jobs.filter(j=>j.work===w.id).map(j=>j.phase+" "+j.number)].join(" ")).includes(normalize(search)));
+if(l.length)list.append(...l.map(workCard));
+else list.append(el("div","empty",all.length?"No hay ninguna obra con ese nombre.":"Todavía no tienes obras. Pulsa «Nueva obra» para empezar."))
+}
+append(block("section",q),list);
+draw()
+}
+function workPage(){
+let d=data(),w=d.works.find(w=>w.id===current);
+if(!w){go("jobs");return}
+let t=workTotals(w,d),cur=t.jobs[0]?.currency||settings().currency,m=n=>money(n,cur),tax=t.jobs[0]?.tax||settings().tax;
+append(block("row",btn("‹ Mis obras",()=>go("jobs"),"ghost")),title(workName(w)));
+if(w.client.trim()&&w.address.trim())append(el("p","muted",w.address));
+append(btn("＋ Añadir fase o presupuesto",()=>create(w),"primary full"));
+let sum=block("card private summary",el("div","kicker","Solo para José"),line("Precio para el cliente",m(t.sale)),line(tax,m(t.tax)),line("Total que paga el cliente",m(t.total),"rule"),line("Trabajadores",m(t.labor)),line("Materiales y otros gastos",m(t.bought)),line("Coste total",m(t.cost),"rule"),line("Tu ganancia",m(t.profit),"rule big "+(t.profit<0?"error":"gold")));
+if(t.off.length)sum.append(line("Sin aceptar todavía",m(t.pending)),el("p","muted","Lo que no está aceptado no cuenta en la ganancia."));
+if(t.early)sum.append(el("p","muted","Ya hay "+m(t.early)+" de gastos en fases sin aceptar. Están dentro del coste total."));
+append(section("Cuentas de la obra"),sum,section("Fases y presupuestos"));
+for(let j of t.jobs){
+let c=calculate(j),a=actualCosts(j,d),b=btn("",()=>{origin="jobs";go("detail",j.id)},"work");
+b.append(block("row",el("h3","",phaseName(j)),el("span","badge",j.status)),line("Precio para el cliente",ready(j)?m(c.sale):"En preparación"));
+if(COUNT.includes(j.status)||a.total)b.append(line("Coste",m(a.total)));
+if(COUNT.includes(j.status))b.append(line("Tu ganancia",m(a.result),a.result<0?"error":"gold"));
+append(b)
+}
+let first=t.on[0]||t.jobs[0];
+append(actions(btn("Apuntar trabajo",()=>{filterJob=first?first.id:"";filterMonth=today().slice(0,7);go("people")}),btn("Apuntar gasto",()=>{filterJob="w:"+w.id;filterMonth=today().slice(0,7);go("expenses")})));
+if(t.general)append(el("p","muted","Gastos generales de la obra: "+m(t.general)+"."))
+}
+function copyPage(){
+let j=job();
+if(!j){go("preventivos");return}
+append(btn("‹ Volver",()=>go("detail",j.id),"ghost"),title("Copiar presupuesto"),el("p","muted",jobName(j)+" · "+phaseName(j)),el("p","","Se copian las partidas y los precios. ¿Para qué obra es?"),btn("Para esta misma obra",()=>duplicate(j,true),"primary full"),actions(btn("Para una obra nueva",()=>duplicate(j,false),"full")))
+}
+function cleanWork(id){
+let d=data();
+if(!d.jobs.some(j=>j.work===id)&&!d.expenses.some(e=>e.job==="w:"+id))d.works=d.works.filter(w=>w.id!==id)
+}
+function recent(){return [...data().jobs].sort((a,b)=>(b.updated||0)-(a.updated||0))}
+function workButton(j,from="jobs"){
+let b=btn("",()=>{origin=from;go("detail",j.id)},"work"),c=calculate(j);
+b.append(block("row",el("h3","",jobName(j)),el("span","badge",j.status)),el("div","gold",phaseName(j)),el("div","muted",j.address||"Dirección pendiente"),block("line",el("span","muted",j.number+" · "+dateText(j.date)),el("strong","money gold",ready(j)?money(c.total,j.currency):"En preparación")));
+return b
+}
+function home(){
+let d=data(),drafts=d.jobs.filter(j=>j.status==="Borrador").length,active=d.works.filter(w=>d.jobs.some(j=>j.work===w.id&&["Aceptado","En marcha"].includes(j.status))).length,owe=add(...d.workers.map(w=>Math.max(0,balance(w,d).due||0)));
+append(block("hero",el("div","kicker","Cuaderno de obra"),title("Cada obra, bajo control."),btn("＋ Nuevo presupuesto",()=>create(),"primary full")));
+let told=isDemo?null:d.jobs.find(j=>!locked(j)&&j.story.trim()&&!j.lines.some(l=>l.desc.trim()));
+if(told)append(block("notice",el("strong","","¿Ya te contestó la IA?"),el("p","",jobName(told)+" · "+phaseName(told)),btn("Seguir y pegar el borrador",()=>{origin="preventivos";go("edit",told.id,2)},"ghost full")));
+late(d);
+let quick=block("shortcuts");
+for(let [p,t,sub] of [["preventivos","Presupuestos",drafts===1?"1 borrador":drafts+" borradores"],["jobs","Mis obras",active+" en marcha"],["people","Personal",owe?"Debes "+money(owe):d.workers.length===1?"1 trabajador":d.workers.length+" trabajadores"],["expenses","Gastos","Compras y pagos"]]){
+let b=btn("",()=>{if(p==="jobs"||p==="preventivos")resetSearch();go(p)});
+b.append(icon(p),el("span","",t),el("small","",sub));
+quick.append(b)
+}
+append(quick,section("Obras recientes",btn("Ver todas",()=>{resetSearch();go("jobs")},"ghost")));
+let list=recentWorks().slice(0,4);
+if(list.length)append(...list.map(workCard));
+else append(el("div","empty","Aquí aparecerán tus primeros presupuestos y obras."));
+if(!isDemo)append(actions(btn("Ver un ejemplo",startDemo,"ghost"),btn("Cómo se usa",()=>go("help"))));
+append(btn("Ajustes y copias de seguridad",()=>go("settings"),"ghost full"))
+}
+function normalize(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
+function listing(estimates){
+append(title("Presupuestos"),btn("＋ Nuevo presupuesto",()=>create(),"primary full"));
+let list=block(""),filters=block("filters"),count=el("p","muted");
+let q=field("Buscar",search,v=>{search=v;draw()},{type:"search",placeholder:"Cliente, fase, dirección o número"});
+let sort=field("Ordenar por",order,v=>{order=v;draw()},{options:[["recent","Últimos cambios"],["date","Fecha más reciente"],["number","Número"],["client","Cliente"]]});
+function draw(){
+filters.replaceChildren();
+list.replaceChildren();
+let all=recent();
+for(let [v,t] of [["Todos","Todos"],["Borrador","Borradores"],["Enviado","Enviados"],["Aceptado","Aceptados"],["En marcha","En marcha"],["Terminado","Terminados"]]){
+let n=v==="Todos"?all.length:all.filter(j=>j.status===v).length;
+let b=btn(t+" · "+n,()=>{statusFilter=v;draw()},v===statusFilter?"selected":"");
+b.setAttribute("aria-pressed",String(v===statusFilter));
+filters.append(b)
+}
+let matches=all.filter(j=>(statusFilter==="Todos"||j.status===statusFilter)&&normalize([j.client,j.address,j.phase,j.number,j.status].join(" ")).includes(normalize(search)));
+if(order==="date")matches.sort((a,b)=>b.date.localeCompare(a.date));
+if(order==="number")matches.sort((a,b)=>b.number.localeCompare(a.number,"es",{numeric:true}));
+if(order==="client")matches.sort((a,b)=>jobName(a).localeCompare(jobName(b),"es"));
+count.textContent=matches.length+" "+(matches.length===1?"resultado":"resultados");
+if(!matches.length){
+let box=block("empty",el("p","",all.length?"No hay resultados con estos filtros.":"Todavía no tienes presupuestos."));
+if(all.length)box.append(btn("Mostrar todos",()=>{search="";statusFilter="Todos";q.control.value="";draw()},"ghost"));
+else if(!isDemo)box.append(btn("Ver un ejemplo",startDemo,"ghost"));
+list.append(box)
+}
+for(let j of matches){
+let work=workButton(j,estimates?"preventivos":"jobs");
+if(!estimates){list.append(work);continue}
+let tools=actions();
+if(!locked(j))tools.append(btn(ready(j)?"Editar":"Continuar",()=>{
+origin="preventivos";
+let st=!j.client.trim()||!j.address.trim()||!j.number.trim()||!validDate(j.date)?1:!j.lines.length||j.lines.some(l=>!l.desc.trim()||!l.unit.trim()||!calcLine(l))?2:3;
+go("edit",j.id,ready(j)?1:st)
+}));
+let view=btn("Vista cliente",()=>clientView(j),"primary");
+view.disabled=!ready(j);
+tools.append(view,btn("Copiar",()=>go("copy",j.id),"ghost"));
+list.append(work,tools)
+}
+}
+append(block("section grid",q,sort),filters,count,list);
+draw()
+}
+function duplicate(j,same){
+let d=data(),copy=clone(j),w=d.works.find(w=>w.id===j.work);
+if(!same||!w){w={id:uid(),client:"",phone:"",address:""};d.works.unshift(w)}
+Object.assign(copy,{id:uid(),work:w.id,phase:same?"":j.phase,client:w.client,phone:w.phone,address:w.address,sent:"",story:"",number:nextNumber(d),date:today(),status:"Borrador",updated:Date.now(),extras:[]});
+delete copy.original;
+copy.lines.forEach(l=>l.id=uid());
+d.jobs.unshift(copy);
+origin=same?"jobs":"preventivos";
+resetSearch();
+save();
+go("edit",copy.id,1);
+toast("Copia creada. No lleva extras, trabajadores ni gastos.")
+}
+function missing(j){
+let a=[];
+if(!j.client.trim())a.push("nombre del cliente");
+if(!j.address.trim())a.push("dirección de la obra");
+if(!j.number.trim())a.push("número");
+if(!validDate(j.date))a.push("fecha");
+if(!j.phase.trim())a.push("la fase");
+if(!j.lines.length)a.push("una partida");
+j.lines.forEach((l,i)=>{if(!l.desc.trim()||!l.unit.trim()||!calcLine(l))a.push("partida "+(i+1))});
+if(percent(j.margin)===null)a.push("beneficio");
+if(percent(j.rate)===null)a.push(j.tax);
+if(!a.length&&!calculate(j).valid)a.push("importes demasiado grandes");
+return a
+}
+function saveButton(j){
+return btn(j.status==="Borrador"?"Guardar borrador":"Guardar cambios",()=>saveDraft(j))
+}
+function sameWork(j,k,v){
+let d=data(),w=d.works.find(w=>w.id===j.work);
+if(w)w[k]=v;
+d.jobs.forEach(o=>{if(o.work===j.work&&!locked(o))o[k]=v})
+}
+function phaseCard(j){
+let other=block(""),known=PHASES.includes(j.phase),free=field("¿Cuál?",known?"":j.phase,v=>{j.phase=v;update(j)},{placeholder:"Por ejemplo, pintura"});
+free.hidden=known||!j.phase;
+let sel=field("¿Qué parte de la obra es?",known?j.phase:j.phase?"*":"",v=>{
+free.hidden=v!=="*";
+j.phase=v==="*"?free.control.value:v;
+update(j);
+if(v==="*")free.control.focus()
+},{options:[["","Elige una"],...PHASES,["*","Otra…"]]});
+other.append(free);
+return card(sel,other,el("p","muted","Puedes añadir más fases a esta misma obra cuando quieras."))
+}
+function assistant(j,done){
+let box=el("details","card");
+box.open=!!j.story&&!j.lines.some(l=>l.desc.trim());
+box.append(el("summary","","Contar la obra y que una IA la ordene"));
+let story=field("1. Contar la obra",j.story,v=>{j.story=v;update(j)},{area:true,placeholder:"Escribe o dicta con el micrófono del teclado. Por ejemplo: hay que quitar el piso viejo, 40 metros, y poner cerámica nueva…"});
+story.control.style.minHeight="150px";
+let paste=field("3. Pegar borrador","",()=>read(),{area:true,placeholder:"Pega aquí lo que te contestó la IA"}),out=block(""),manual=block("");
+let send=btn("2. Enviar a mi IA",async()=>{
+if(j.story.trim().length<10){toast("Cuenta primero qué hay que hacer.");story.control.focus();return}
+let text=aiText(j);
+manual.replaceChildren();
+if(navigator.share){
+try{await navigator.share({text});return}catch(e){if(e.name==="AbortError")return}
+}
+try{await navigator.clipboard.writeText(text);toast("Copiado. Abre Gemini o ChatGPT y pégalo.")}
+catch(e){
+let a=field("Copia este texto y pégalo en tu IA",text,()=>{},{area:true});
+manual.append(a);a.control.select()
+}
+},"primary full");
+function read(){
+out.replaceChildren();
+let found=readDraft(paste.control.value);
+if(!paste.control.value.trim())return;
+if(!found.length){out.append(el("div","notice","No encuentro partidas ahí. Pide a la IA: «una por línea, descripción | cantidad | unidad», y pega solo su respuesta."));return}
+out.append(el("p","muted","Revisa cada partida. Quita las que no quieras. Los precios los pones tú después."));
+let keep=found.slice(),list=block(""),add=btn("",()=>{
+let good=keep.filter(x=>x.desc.trim());
+if(!good.length)return;
+j.lines=[...j.lines.filter(l=>l.desc.trim()||l.q||l.price||l.mat||l.labor),...good.map(x=>({...freshLine(),desc:x.desc.trim(),q:x.q,unit:x.unit.trim()||"ud"}))];
+update(j);
+done();
+toast(good.length===1?"Una partida añadida. Falta su precio.":good.length+" partidas añadidas. Faltan los precios.")
+},"primary full");
+let label=()=>{add.textContent=keep.length===1?"Añadir 1 partida":"Añadir "+keep.length+" partidas";add.disabled=!keep.length};
+for(let x of found){
+let c=card(field("Descripción",x.desc,v=>x.desc=v),block("grid",field("Cantidad",x.q,v=>x.q=v,{numeric:true,quantity:true,positive:true,placeholder:"Falta"}),field("Unidad",x.unit,v=>x.unit=v)),btn("Quitar",()=>{keep=keep.filter(y=>y!==x);c.remove();label()},"danger full"));
+list.append(c)
+}
+label();
+out.append(list,add)
+}
+box.append(story,el("p","muted","No pongas el nombre, el teléfono ni la dirección del cliente. Tus precios y ganancias no se envían."),send,manual,block("section",paste),out);
+return box
+}
+function edit(){
+let j=job();
+if(!j||locked(j)){go("preventivos");return}
+let number=el("div","kicker","Presupuesto "+j.number);
+append(block("row",number,btn("Cerrar",()=>go("detail",j.id),"ghost")),title(["Datos de la obra","Partidas","Resumen privado"][step-1]));
+if(j.status!=="Borrador")append(el("span","badge",j.status));
+let steps=block("steps");
+["1. Cliente","2. Partidas","3. Total"].forEach((t,i)=>{
+let b=btn(t,()=>go("edit",j.id,i+1),step===i+1?"active":"");
+if(step===i+1)b.setAttribute("aria-current","step");
+steps.append(b)
+});
+append(steps);
+let bind=(t,k,o)=>field(t,j[k],v=>{j[k]=v;if(k==="number")number.textContent="Presupuesto "+v;if(["client","phone","address"].includes(k))sameWork(j,k,v);update(j)},o);
+if(step===1){
+append(phaseCard(j),card(bind("Nombre del cliente","client",{autocomplete:"name"}),bind("Teléfono · opcional","phone",{type:"tel",autocomplete:"tel"}),bind("Dirección de la obra","address"),block("grid",bind("Fecha","date",{type:"date"}),bind("Número","number"))),actions(saveButton(j),btn("Añadir partidas →",()=>go("edit",j.id,2),"primary")))
+}else if(step===2){
+let list=block(""),sum=block("card summary");
+function refresh(){
+let c=calculate(j);
+sum.replaceChildren(line("Suma de las partidas",money(c.cost,j.currency),"gold"));
+if(!j.lines.length)sum.append(el("div","error","Añade al menos una partida."));
+else if(j.lines.some(l=>!qty(l.q)))sum.append(el("div","error","Revisa las cantidades. Deben ser mayores que cero."));
+else if(j.lines.some(l=>l.mode==="split"?cents(l.mat)===null||cents(l.labor)===null:cents(l.price)===null))sum.append(el("div","error","Revisa los costes. Escribe un importe con un máximo de dos decimales."));
+else if(!c.rows.every(Boolean)||c.cost===null)sum.append(el("div","error","Algún importe es demasiado grande."));
+else if(j.lines.some(l=>!l.desc.trim()||!l.unit.trim()))sum.append(el("div","error","Completa las descripciones y las unidades."))
+}
+function draw(){
+list.replaceChildren();
+j.lines.forEach((l,i)=>{
+let amount=el("strong","gold money"),box=card(),fields=block("");
+function recalc(){
+let a=calcLine(l);
+amount.textContent=a?money(a.cost,j.currency):"Pendiente";
+refresh()
+}
+let f=(t,k,o)=>field(t,l[k],v=>{l[k]=v;update(j);recalc()},o);
+function mode(){
+fields.replaceChildren();
+if(l.mode==="direct")fields.append(f("Precio por unidad ("+j.currency+")","price",{numeric:true}));
+else fields.append(block("grid",f("Material por unidad ("+j.currency+")","mat",{numeric:true}),f("Mano de obra por unidad ("+j.currency+")","labor",{numeric:true})));
+recalc()
+}
+box.append(block("row",el("h3","","Partida "+(i+1)),amount),f("Descripción","desc",{placeholder:"Trabajo que vas a realizar"}),block("grid",f("Cantidad","q",{numeric:true,quantity:true,positive:true}),f("Unidad","unit",{placeholder:"m², h, ud…"})),field("Cómo poner el precio",l.mode,v=>{l.mode=v;update(j);mode()},{options:[["direct","Un solo precio"],["split","Material y mano de obra aparte"]]}),fields,actions(btn("Duplicar",()=>{
+j.lines.splice(i+1,0,{...l,id:uid()});
+update(j);draw();
+list.children[i+1].scrollIntoView({block:"center"})
+}),btn("Eliminar",()=>{
+if(confirm("¿Eliminar esta partida?")){j.lines.splice(i,1);update(j);draw()}
+},"danger")));
+list.append(box);
+mode()
+});
+refresh()
+}
+append(assistant(j,()=>{render();window.scrollTo(0,0)}),el("p","muted","Los miles con coma: 1,500. Los decimales con punto: 1.5."),list,btn("＋ Añadir partida",()=>{j.lines.push(freshLine());update(j);draw();list.lastElementChild.querySelector("input").focus()},"ghost full"),sum,actions(saveButton(j),btn("Revisar total →",()=>go("edit",j.id,3),"primary")));
+draw()
+}else{
+let out=block(""),notice=block(""),view=btn("Vista cliente",()=>clientView(j),"primary");
+function refresh(){
+out.replaceChildren(privateSummary(j,calculate(j)));
+notice.replaceChildren();
+view.disabled=!ready(j);
+if(!ready(j))notice.append(el("div","notice","Revisa "+missing(j).join(", ")+"."))
+}
+let set=(t,k)=>field(t,j[k],v=>{j[k]=v;update(j);refresh()},{numeric:true,percentage:true});
+append(card(block("grid",set("Beneficio que añades (%)","margin"),set(j.tax+" (%)","rate")),el("p","muted","Si tus precios ya llevan tu ganancia, deja el beneficio en 0. Si no cobras impuesto, pon 0.")),out,notice,actions(saveButton(j),view),btn("Guardar y abrir obra",()=>{update(j);go("work",j.work)},"full"));
+refresh()
+}
+append(el("p","muted",isDemo?"Estás trabajando con un ejemplo.":storageOK&&!corrupt?"Guardado automático en este dispositivo.":"Guarda una copia antes de cerrar."),btn(origin==="jobs"?"‹ Volver a la obra":"‹ Volver a Presupuestos",()=>origin==="jobs"?go("work",j.work):go("preventivos"),"ghost full"))
+}
+function saveDraft(j){
+update(j);
+resetSearch();
+if(origin==="jobs")go("work",j.work);else go("preventivos");
+toast(isDemo?"Cambios guardados en el ejemplo.":storageOK&&!corrupt?(j.status==="Borrador"?"Borrador guardado.":"Cambios guardados. Estado: "+j.status+"."):"Cambios en memoria. Guarda una copia.")
+}
+function privateSummary(j,c){
+let m=n=>money(n,j.currency);
+return block("card private summary",el("div","kicker","Solo para José"),line("Suma de las partidas",m(c.cost)),line("Beneficio añadido · "+num(j.margin)+" %",m(c.profit),"gold"),line("Precio sin "+j.tax,m(c.base),"rule"),line("Extras sin "+j.tax,m(c.extras)),line(j.tax+" · "+num(j.rate)+" %",m(c.tax)),line("Total del cliente",m(c.total),"rule gold big"),...(!c.valid||!j.lines.length?[el("span","error","Importes provisionales. Revisa las partidas y los porcentajes.")]:[]))
+}
+function setStatus(j,v,i){
+if(v!=="Borrador"&&!ready(j)){i.value=j.status;toast("Completa primero el presupuesto.");return}
+if(COUNT.includes(v)&&!locked(j)){
+if(!confirm("¿Proteger el presupuesto original? Podrás añadir extras o duplicarlo para hacer cambios.")){i.value=j.status;return}
+j.original=clone({lines:j.lines,client:j.client,phone:j.phone,address:j.address,number:j.number,date:j.date,margin:j.margin,rate:j.rate,tax:j.tax,currency:j.currency})
+}
+if(v==="Enviado"&&!j.sent)j.sent=today();
+if(v==="Borrador")j.sent="";
+j.status=v;
+update(j);
+render()
+}
+function detail(){
+let j=job();
+if(!j){go("jobs");return}
+let c=calculate(j),m=n=>money(n,j.currency),back=origin==="preventivos"?"Presupuestos":"La obra",goBack=()=>origin==="preventivos"?go("preventivos"):go("work",j.work);
+append(block("row",btn("‹ "+back,goBack,"ghost"),el("span","badge",j.status)),title(phaseName(j)),el("h3","gold",jobName(j)),el("p","muted",j.address||"Dirección pendiente"),el("p","muted",j.number+" · "+dateText(j.date)));
+let controls=actions();
+if(!locked(j))controls.append(btn("Editar",()=>go("edit",j.id,1)));
+let view=btn("Vista cliente",()=>clientView(j),"primary");
+view.disabled=!ready(j);
+controls.append(view,btn("Copiar",()=>go("copy",j.id)));
+append(controls);
+if(!ready(j))append(el("div","notice","Revisa "+missing(j).join(", ")+"."));
+append(field("Estado",j.status,(v,i)=>setStatus(j,v,i),{options:locked(j)?COUNT:statuses}));
+if(j.status==="Enviado"&&j.sent)append(el("p","muted","Enviado el "+dateText(j.sent)+"."));
+if(locked(j))append(el("p","muted","Original aceptado y protegido."),btn("Ver original aceptado",()=>clientView({...j,...j.original,extras:[]}),"ghost full"));
+append(privateSummary(j,c));
+let area=block("");
+append(section("Extras",btn("＋ Añadir extra",()=>extraForm(j,area),"primary")),area);
+if(!j.extras.length)append(el("p","muted","Sin trabajos adicionales."));
+for(let e of j.extras){
+append(card(line(e.desc,m(cents(e.price)),"gold"),el("p","muted",dateText(e.date)+" · Antes de "+j.tax),actions(btn("Editar",()=>extraForm(j,area,e)),btn("Eliminar",()=>{
+if(confirm("¿Eliminar este extra?")){j.extras=j.extras.filter(x=>x.id!==e.id);update(j);render()}
+},"danger"))))
+}
+let originalTax=mul(c.base,percent(j.rate),10000);
+append(block("card summary",line("Original con "+j.tax,m(add(c.base,originalTax))),line("Extras sin "+j.tax,m(c.extras)),line(j.tax+" de los extras",m(c.tax===null||originalTax===null?null:c.tax-originalTax)),line("Nuevo total",m(c.total),"rule gold big")));
+let a=actualCosts(j,data());
+function ledger(p){filterJob=j.id;filterMonth=today().slice(0,7);go(p)}
+append(section("Lo que ganas en esta fase"),block("card summary",line("Precio sin "+j.tax,m(c.sale)),line("Trabajadores",m(a.labor)),line("Materiales y otros gastos",m(a.expenses)),line("Coste",m(a.total),"rule"),line(COUNT.includes(j.status)?"Tu ganancia":"Ganarías",ready(j)?m(a.result):"—","rule big "+(a.result<0?"error":"gold")),el("p","muted","Cambia según apuntas trabajadores y gastos.")),actions(btn("Apuntar trabajo",()=>ledger("people")),btn("Apuntar gasto",()=>ledger("expenses"))));
+append(btn("Eliminar este presupuesto",()=>{
+if(data().hours.some(h=>h.job===j.id)||data().expenses.some(e=>e.job===j.id)){toast("Tiene trabajadores o gastos apuntados. Quítalos antes de eliminarlo.");return}
+if(confirm("¿Eliminar este presupuesto con sus partidas y extras?")){let w=j.work;data().jobs=data().jobs.filter(x=>x.id!==j.id);cleanWork(w);save();if(origin==="jobs"&&data().works.some(x=>x.id===w))go("work",w);else go(origin)}
+},"danger full"))
+}
+function extraForm(j,area,e){
+let x=e?{...e}:{id:uid(),date:today(),desc:"",price:""};
+let box=card(el("h3","",e?"Modificar extra":"Nuevo extra"),field("Descripción",x.desc,v=>x.desc=v),field("Fecha",x.date,v=>x.date=v,{type:"date"}),field("Precio de venta sin "+j.tax+" ("+j.currency+")",x.price,v=>x.price=v,{numeric:true}),actions(btn("Cancelar",()=>area.replaceChildren()),btn("Guardar extra",()=>{
+if(!x.desc.trim()||!validDate(x.date)||cents(x.price)===null){toast("Completa la descripción, la fecha y el precio.");return}
+let extras=e?j.extras.map(y=>y.id===e.id?x:y):[...j.extras,x];
+if(calculate(j).valid&&!calculate({...j,extras}).valid){toast("El importe es demasiado grande.");return}
+j.extras=extras;
+update(j);
+render()
+},"primary")));
+area.replaceChildren(box);
+box.scrollIntoView({block:"center"})
+}
+function jobOptions(all=true,general=true){
+let d=data(),o=[["",all?"Todas las obras":"Sin obra"]];
+for(let w of recentWorks()){
+if(general)o.push(["w:"+w.id,workName(w)+(all?" · Toda la obra":" · Gasto general")]);
+d.jobs.filter(j=>j.work===w.id).forEach(j=>o.push([j.id,workName(w)+" · "+phaseName(j)]))
+}
+return o
+}
+function filters(draw){
+if(filterJob&&!jobOptions().some(o=>o[0]===filterJob))filterJob="";
+return block("grid",field("Mes",filterMonth,v=>{filterMonth=v;draw()},{type:"month"}),field("Obra",filterJob,v=>{filterJob=v;draw()},{options:jobOptions()}))
+}
+function matches(o){return (!filterMonth||o.date.slice(0,7)===filterMonth)&&(!filterJob||o.job===filterJob||filterJob.startsWith("w:")&&data().jobs.some(j=>j.id===o.job&&"w:"+j.work===filterJob))}
+function workerName(id){return data().workers.find(w=>w.id===id)?.name||"Trabajador"}
+const modeWord={dia:"día",hora:"hora",trabajo:"trabajo"};
+function amountText(h){let q=num(h.hours);return h.unit==="trabajo"?"Trabajo acordado":q+" "+(h.unit==="dia"?(q==="1"?"día":"días"):(q==="1"?"hora":"horas"))+" × "+money(cents(h.rate))}
+function people(){
+let d=data();
+append(title("Personal"),el("p","muted","Quién trabajó, dónde, y cuánto le debes."));
+let editor=block(""),report=block(""),list=block("");
+function show(box){editor.replaceChildren(box);box.scrollIntoView({block:"center"})}
+function workerForm(w){
+let x=w?{...w}:{id:uid(),name:"",rate:"",mode:"dia"},rate=block("");
+function draw(){rate.replaceChildren(field((x.mode==="trabajo"?"Precio habitual por trabajo · opcional":"Cuánto cobra por "+modeWord[x.mode])+" ("+settings().currency+")",x.rate,v=>x.rate=v,{numeric:true}))}
+draw();
+show(card(el("h3","",w?"Modificar trabajador":"Nuevo trabajador"),field("Nombre",x.name,v=>x.name=v),field("Cómo cobra",x.mode,v=>{x.mode=v;draw()},{options:MODES}),rate,actions(btn("Cancelar",()=>editor.replaceChildren()),btn("Guardar trabajador",()=>{
+if(x.mode==="trabajo"&&!x.rate.trim())x.rate="0";
+if(!x.name.trim()||cents(x.rate)===null){toast("Escribe el nombre y lo que cobra.");return}
+if(w)Object.assign(w,x);else d.workers.push(x);
+save();render();toast("Trabajador guardado.")
+},"primary"))))
+}
+function hoursForm(h){
+if(!d.workers.length){workerForm();toast("Añade primero un trabajador.");return}
+let places=jobOptions(false,false).slice(1);
+if(!places.length){toast("Crea primero una obra.");return}
+let w=d.workers[0],place=places.some(p=>p[0]===filterJob)?filterJob:(places.find(p=>filterJob.startsWith("w:")&&"w:"+d.jobs.find(j=>j.id===p[0]).work===filterJob)||places[0])[0];
+let x=h?{...h}:{id:uid(),worker:w.id,unit:w.mode,rate:w.mode==="trabajo"&&!cents(w.rate)?"":w.rate,date:today(),job:place,hours:"1"};
+let how=block(""),cost=el("div","gold money");
+function refresh(){cost.textContent="Le corresponde · "+money(hourCost(x))}
+function draw(){
+how.replaceChildren();
+let price=field(x.unit==="trabajo"?"Precio acordado ("+settings().currency+")":"Precio por "+modeWord[x.unit]+" ("+settings().currency+")",x.rate,v=>{x.rate=v;refresh()},{numeric:true});
+if(x.unit==="trabajo"){x.hours="1";how.append(price)}
+else how.append(block("grid",field(x.unit==="dia"?"Días":"Horas",x.hours,v=>{x.hours=v;refresh()},{numeric:true,quantity:true,positive:true}),price));
+refresh()
+}
+draw();
+show(card(el("h3","",h?"Corregir trabajo":"Apuntar trabajo"),field("Trabajador",x.worker,v=>{
+let n=d.workers.find(w=>w.id===v);
+x.worker=v;x.unit=n.mode;x.rate=n.mode==="trabajo"&&!cents(n.rate)?"":n.rate;x.hours="1";draw()
+},{options:d.workers.map(w=>[w.id,w.name])}),field("Obra y fase",x.job,v=>x.job=v,{options:places}),field("Fecha",x.date,v=>x.date=v,{type:"date"}),how,cost,actions(btn("Cancelar",()=>editor.replaceChildren()),btn("Guardar trabajo",()=>{
+if(!validDate(x.date)||!x.job||!x.worker||!hourCost(x)){toast("Revisa la fecha, la cantidad y el precio.");return}
+if(h)Object.assign(h,x);else d.hours.push(x);
+filterMonth=x.date.slice(0,7);
+filterJob="";
+save();render();toast("Trabajo apuntado.")
+},"primary"))))
+}
+function payForm(w,p){
+let b=balance(w,d),x=p?{...p}:{id:uid(),worker:w.id,date:today(),amount:b.due>0?formatted(b.due,2):"",note:""};
+show(card(el("h3","",(p?"Corregir pago a ":"Pagar a ")+w.name),...(p?[]:[line("Le debes",money(Math.max(0,b.due)),"gold")]),block("grid",field("Cuánto le pagas ("+settings().currency+")",x.amount,v=>x.amount=v,{numeric:true,positive:true}),field("Fecha",x.date,v=>x.date=v,{type:"date"})),field("Nota · opcional",x.note,v=>x.note=v,{placeholder:"Efectivo, adelanto…"}),el("p","muted","Solo lo apunta. No mueve dinero ni cambia el coste de la obra."),actions(btn("Cancelar",()=>editor.replaceChildren()),btn("Guardar pago",()=>{
+if(!validDate(x.date)||!cents(x.amount)){toast("Revisa la fecha y la cantidad.");return}
+if(p)Object.assign(p,x);else d.payments.push(x);
+save();render();toast("Pago apuntado.")
+},"primary"))))
+}
+append(actions(btn("＋ Trabajador",()=>workerForm()),btn("＋ Apuntar trabajo",()=>hoursForm(),"primary")),editor);
+let debts=d.workers.map(w=>[w,balance(w,d)]),owe=add(...debts.map(x=>Math.max(0,x[1].due||0)));
+if(d.workers.length)append(section("Lo que debes"),block("card private summary",line("Total por pagar",money(owe),"big gold")));
+else append(el("div","empty","Añade a tus trabajadores para llevar sus cuentas."));
+for(let [w,b] of debts){
+let box=card(block("row",el("h3","",w.name),el("span","badge",w.mode==="trabajo"?"Por trabajo":money(cents(w.rate))+" / "+modeWord[w.mode])),line("Ha ganado",money(b.earned)),line("Pagado",money(b.paid)),line(b.due<0?"Le has adelantado":"Le debes",money(Math.abs(b.due)),"rule "+(b.due>0?"gold":"")));
+let pay=btn("Pagar",()=>payForm(w),"primary");
+box.append(actions(pay,btn("Editar",()=>workerForm(w)),btn("Eliminar",()=>{
+if(d.hours.some(h=>h.worker===w.id)||d.payments.some(p=>p.worker===w.id)){toast("Tiene trabajos o pagos apuntados. Se conserva su ficha.");return}
+if(confirm("¿Eliminar este trabajador?")){d.workers=d.workers.filter(x=>x.id!==w.id);save();render()}
+},"danger")));
+let mine=d.payments.filter(p=>p.worker===w.id).sort((a,b)=>b.date.localeCompare(a.date));
+if(mine.length){
+let det=el("details");
+det.append(el("summary","","Pagos · "+mine.length));
+for(let p of mine)det.append(line(dateText(p.date)+(p.note?" · "+p.note:""),money(cents(p.amount))),actions(btn("Corregir",()=>payForm(w,p)),btn("Eliminar",()=>{if(confirm("¿Eliminar este pago?")){d.payments=d.payments.filter(x=>x.id!==p.id);save();render()}},"danger")));
+box.append(det)
+}
+append(box)
+}
+append(section("Trabajos apuntados"),filters(draw),btn("Ver todos los meses",()=>{filterMonth="";render()},"ghost"),report,list);
+function draw(){
+let records=d.hours.filter(matches).sort((a,b)=>b.date.localeCompare(a.date));
+report.replaceChildren(block("card summary",line("Coste de trabajadores",money(add(...records.map(hourCost))),"gold big")));
+list.replaceChildren();
+if(!records.length)list.append(el("div","empty","No hay trabajos apuntados en este periodo."));
+for(let h of records){
+list.append(card(line(workerName(h.worker),money(hourCost(h)),"gold"),el("p","muted",jobLabel(h.job)),el("p","",dateText(h.date)+" · "+amountText(h)),actions(btn("Editar",()=>hoursForm(h)),btn("Eliminar",()=>{
+if(confirm("¿Eliminar este trabajo apuntado?")){d.hours=d.hours.filter(x=>x.id!==h.id);save();render()}
+},"danger"))))
+}
+}
+draw()
+}
+function expenses(){
+append(title("Gastos"),el("p","muted","Apunta materiales y otras compras. Lo de los trabajadores se suma solo: no lo pongas aquí."));
+let editor=block(""),report=block(""),list=block("");
+function form(e){
+let x=e?{...e}:{id:uid(),concept:"",category:categories[0],amount:"",date:today(),job:filterJob};
+let box=card(el("h3","",e?"Editar gasto":"Nuevo gasto"),field("Concepto",x.concept,v=>x.concept=v),field("Categoría",x.category,v=>x.category=v,{options:categories}),block("grid",field("Fecha",x.date,v=>x.date=v,{type:"date"}),field("Importe ("+settings().currency+")",x.amount,v=>x.amount=v,{numeric:true})),field("Obra y fase",x.job,v=>x.job=v,{options:jobOptions(false)}),actions(btn("Cancelar",()=>editor.replaceChildren()),btn("Guardar gasto",()=>{
+if(!x.concept.trim()||!validDate(x.date)||cents(x.amount)===null){toast("Completa el concepto, la fecha y el importe.");return}
+if(e)Object.assign(e,x);else data().expenses.push(x);
+filterMonth=x.date.slice(0,7);
+filterJob=x.job;
+save();render();toast("Gasto guardado.")
+},"primary")));
+editor.replaceChildren(box);
+box.scrollIntoView({block:"center"})
+}
+append(btn("＋ Añadir gasto",()=>form(),"primary full"),editor,section("Resumen de gastos"),filters(draw),btn("Ver todos los meses",()=>{filterMonth="";render()},"ghost"),report,list);
+function draw(){
+let records=data().expenses.filter(matches).sort((a,b)=>b.date.localeCompare(a.date));
+report.replaceChildren();
+list.replaceChildren();
+let total=rs=>money(add(...rs.map(e=>cents(e.amount))));
+let s=block("card summary",line("Total de gastos",total(records),"gold big"));
+for(let k of categories){
+let rs=records.filter(e=>e.category===k);
+if(rs.length)s.append(line(k,total(rs)))
+}
+if(!filterJob)for(let id of ["",...data().works.map(w=>"w:"+w.id),...data().jobs.map(j=>j.id)]){
+let rs=records.filter(e=>e.job===id);
+if(rs.length)s.append(line(jobLabel(id),total(rs),"rule"))
+}
+report.append(s);
+if(!records.length)list.append(el("div","empty","No hay gastos en este periodo."));
+for(let e of records){
+list.append(card(line(e.concept,money(cents(e.amount)),"gold"),el("p","muted",dateText(e.date)+" · "+e.category),el("p","",jobLabel(e.job)),actions(btn("Editar",()=>form(e)),btn("Eliminar",()=>{
+if(confirm("¿Eliminar este gasto?")){data().expenses=data().expenses.filter(x=>x.id!==e.id);save();render()}
+},"danger"))))
+}
+}
+draw()
+}
+function settingsPage(){
+append(title("Ajustes"));
+let s=settings(),x={...s},feedback=el("p","muted","");
+function valid(){return x.name.trim()&&x.tax.trim()&&x.currency.trim()&&percent(x.rate)!==null}
+function change(k,v){
+x[k]=v;
+if(!valid()){
+feedback.textContent="Completa el nombre, la moneda y el impuesto con un porcentaje válido.";
+feedback.className="error";
+return
+}
+if(x.currency!==s.currency&&(data().jobs.length||data().workers.length||data().expenses.length||data().payments.length)){
+feedback.textContent="Pulsa Guardar ajustes para confirmar el cambio de moneda.";
+return
+}
+Object.assign(s,x);
+save();
+feedback.className="muted";
+feedback.textContent=isDemo?"Ajustes del ejemplo actualizados.":storageOK&&!corrupt?"Ajustes guardados.":"Guarda una copia antes de cerrar."
+}
+let f=(t,k,o)=>field(t,x[k],v=>change(k,v),o);
+append(card(el("h3","","Datos del documento"),f("Nombre de la empresa","name"),f("Contacto, dirección y datos fiscales","contact",{area:true,placeholder:"Teléfono, correo, identificación fiscal…"})),card(el("h3","","Impuesto y moneda"),block("grid",f("Nombre del impuesto","tax"),f("Porcentaje (%)","rate",{numeric:true,percentage:true})),f("Símbolo de moneda","currency"),el("p","muted","Los nuevos presupuestos utilizarán este impuesto. Cada obra conserva su porcentaje."),feedback,btn("Guardar ajustes",()=>{
+if(!valid()){toast("Revisa los ajustes.");return}
+if(x.currency!==s.currency){
+if(!confirm("¿Cambiar el símbolo de moneda en todas las obras, tarifas y gastos? Los importes no se convertirán."))return;
+data().jobs.forEach(j=>{j.currency=x.currency;if(j.original)j.original.currency=x.currency})
+}
+Object.assign(s,x);
+save();render();
+toast(isDemo?"Ajustes del ejemplo actualizados.":storageOK&&!corrupt?"Ajustes guardados.":"Guarda una copia antes de cerrar.")
+},"primary full")));
+if(isDemo){append(btn("Salir del ejemplo",exitDemo,"full"));return}
+append(section("Copia de seguridad"),card(el("p","","Tus datos se guardan en este navegador y dispositivo."),el("p","muted","Guarda una copia antes de cambiar de móvil, borrar los datos del navegador o usar navegación privada."),actions(btn("Guardar una copia",exportData,"primary"),btn("Recuperar copia",()=>$("file").click()))));
+if(corrupt)append(card(el("p","notice","El almacenamiento anterior está dañado."),btn("Descargar datos anteriores",()=>{
+try{download(localStorage.getItem(KEY)||"","JV-datos-originales.txt","text/plain")}catch(e){toast("No se puede acceder a los datos.")}
+}),btn("Reiniciar guardado local",()=>{
+if(confirm("¿Reemplazar los datos dañados con los datos actuales?")){corrupt=false;save();render()}
+},"danger")));
+append(actions(btn("Ver un ejemplo",startDemo,"ghost"),btn("Ayuda",()=>go("help"))))
+}
+function download(content,name,type){
+let a=el("a"),url=URL.createObjectURL(new Blob([content],{type}));
+a.href=url;
+a.download=name;
+document.body.append(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),4000)
+}
+function exportData(){
+try{
+download(JSON.stringify({...db,numberFormat:3},null,2),"JV-copia-"+today()+".json","application/json");
+toast("Copia preparada para descargar.")
+}catch(e){toast("No se ha podido preparar la copia.")}
+}
+$("file").onchange=async function(){
+let f=this.files[0];
+this.value="";
+if(!f)return;
+try{
+let x=prepareData(JSON.parse(await f.text()));
+if(!validDB(x))throw Error();
+if(!confirm("La copia contiene "+x.works.length+" obras, "+x.jobs.length+" presupuestos, "+x.workers.length+" trabajadores, "+x.hours.length+" trabajos apuntados, "+x.payments.length+" pagos y "+x.expenses.length+" gastos. ¿Reemplazar los datos actuales?"))return;
+db=x;
+corrupt=false;
+isDemo=false;
+filterJob="";
+filterMonth=today().slice(0,7);
+resetSearch();
+save();
+go("home");
+toast(storageOK?"Copia recuperada.":"Copia abierta. El navegador no permite guardarla.")
+}catch(e){toast("Archivo no válido. Tus datos siguen intactos.")}
+};
+
+function helpPage(){
+function back(){
+let r=helpReturn;
+helpReturn=null;
+if(r&&r.demo===isDemo&&r.page!=="help"){
+origin=r.origin;
+go(r.page,r.current,r.step);
+window.scrollTo(0,r.scroll||0)
+}else go("home")
+}
+function manual(heading,steps,note){
+let box=block("card manual",el("h2","",heading));
+let list=el("ol");
+for(let [name,...sentences] of steps){
+let item=el("li");
+item.append(el("strong","",name));
+for(let sentence of sentences)item.append(el("p","",sentence));
+list.append(item)
+}
+box.append(list);
+if(note)box.append(el("div","notice",note));
+return box
+}
+append(
+block("row",el("div","kicker","Manual rápido"),btn("‹ Volver",back,"ghost")),
+title("Ayuda"),
+el("p","muted","Sigue estos pasos. Puedes volver a consultarlos cuando quieras.")
+);
+
+append(manual("Cómo hacer un presupuesto",[
+["Empieza","En Inicio, pulsa «Nuevo presupuesto»."],
+["Di qué parte es","Elige «Obra completa» o una fase: piso, escaleras, plomería…","Pon el nombre del cliente y la dirección."],
+["Añade los trabajos","Pulsa «Añadir partidas». Escribe el trabajo, la cantidad y el precio."],
+["Revisa el total","Pulsa «Revisar total». Mira el beneficio y el impuesto."],
+["Guarda","Pulsa «Guardar borrador». Puedes seguir otro día."]
+]));
+append(manual("Que una IA te ordene los trabajos",[
+["Cuéntalo","En las partidas, abre «Contar la obra». Escribe, o dicta con el micrófono del teclado."],
+["Envíalo","Pulsa «Enviar a mi IA» y elige Gemini o ChatGPT."],
+["Copia lo que te conteste","Vuelve aquí y pégalo en «Pegar borrador»."],
+["Revisa","Corrige lo que haga falta y pulsa «Añadir». Los precios los pones tú."]
+],"No escribas ahí el nombre, el teléfono ni la dirección del cliente. La IA puede equivocarse: revisa siempre las cantidades."));
+append(manual("Cómo enviarlo al cliente",[
+["Ábrelo y pulsa «Vista cliente»","El cliente no ve tus costes ni tu ganancia."],
+["Envíalo","Pulsa «Compartir» para mandar el texto por WhatsApp. O «Imprimir / PDF» para guardar el PDF y adjuntarlo."],
+["Márcalo","Pulsa «Ya se lo envié». Si pasan 7 días sin respuesta, la app te lo recuerda al abrirla."],
+["Si te dice que sí","Cambia el estado a «Aceptado»."]
+]));
+append(manual("Cómo llevar una obra por fases",[
+["Entra en la obra","En «Obras», elige la obra."],
+["Añade otra fase","Pulsa «Añadir fase o presupuesto»."],
+["Mira las cuentas","Arriba ves lo que paga el cliente, lo que te cuesta y lo que ganas. Solo cuenta lo aceptado."]
+]));
+append(manual("Trabajadores y gastos",[
+["Añade al trabajador","En «Personal», pon si cobra por día, por hora o por trabajo."],
+["Apunta lo que hizo","Pulsa «Apuntar trabajo» y elige la obra y la fase."],
+["Apunta cuando le pagas","Pulsa «Pagar». Verás lo que todavía le debes."],
+["Apunta las compras","En «Gastos», pon los materiales y otras compras. Los trabajadores no, que ya se suman solos."]
+]));
+
+let backup=manual("Cómo guardar una copia",[
+["Abre los ajustes","En Inicio, pulsa «Ajustes y copias de seguridad»."],
+["Guarda tus datos","Pulsa «Guardar una copia».","Se descargará un archivo cuyo nombre empieza por «JV-copia»."],
+["Consérvalo en un lugar seguro","Guarda el archivo en otro dispositivo o en una carpeta segura.","Haz una copia nueva de vez en cuando y antes de cambiar de móvil."],
+["Recupera tus datos cuando lo necesites","En Ajustes, pulsa «Recuperar copia».","Elige el archivo guardado. Revisa el resumen y confirma solo si quieres reemplazar los datos actuales."]
+],"La copia de seguridad contiene tus cuentas, tus obras y los datos del personal. Es privada. Al cliente envíale únicamente su presupuesto.");
+append(backup);
+
+let more=el("details","card");
+more.append(el("summary","","Otras dudas frecuentes"));
+for(let [question,answer] of [
+["¿Cómo añado un extra?","Abre la obra y pulsa «Añadir extra». Escribe el trabajo, la fecha y el precio sin impuesto. Pulsa «Guardar extra»."],
+["¿Puedo cambiar un presupuesto aceptado?","No: queda protegido tal como lo aceptó el cliente. Puedes añadir extras, o copiarlo para hacer otro."],
+["¿Cómo aprovecho un presupuesto anterior?","Ábrelo y pulsa «Copiar». Puede ser para la misma obra o para otra."],
+["¿Cómo cambio la moneda o el impuesto?","En «Ajustes», busca «Impuesto y moneda». Escribe el nombre del impuesto, el porcentaje y el símbolo de la moneda. Cambiar el símbolo no convierte los importes."],
+["¿Cómo escribo los números?","Los miles con coma: 1,500. Los decimales con punto: 1.5."],
+["¿Puedo practicar sin tocar mis obras?","Pulsa «Ver un ejemplo». Los datos de ejemplo están separados. Cuando termines, pulsa «Salir del ejemplo»."]
+]){
+more.append(el("h3","gold",question),el("p","",answer))
+}
+append(more);
+append(
+actions(
+btn(isDemo?"Salir del ejemplo":"Ver un ejemplo",isDemo?exitDemo:startDemo,"ghost"),
+btn("Nuevo presupuesto",()=>create(),"primary")
+),
+btn("‹ Volver",back,"full")
+)
+}
+
+$("help").onclick=()=>go("help");
+$("settings").append(icon("settings"));
+$("settings").onclick=()=>go("settings");
+function startDemo(){
+if(isDemo)return;
+context={page,current,step,origin,filterJob,filterMonth,search,statusFilter,order,helpReturn};
+if(!demo){
+demo=defaults();
+demo.numberFormat=3;
+demo.settings={...db.settings,contact:"",name:"José Viscaino Construcción"};
+let w={id:uid(),client:"Cliente de ejemplo",phone:"",address:"Casa de ejemplo"};
+demo.works.push(w);
+let old=new Date();old.setDate(old.getDate()-9);
+old=[old.getFullYear(),String(old.getMonth()+1).padStart(2,"0"),String(old.getDate()).padStart(2,"0")].join("-");
+let make=(n,phase,status,lines,sent="")=>{
+let j={id:uid(),work:w.id,phase,sent,story:"",client:w.client,address:w.address,phone:"",number:"EJ-00"+n,date:today(),margin:"0",rate:demo.settings.rate,tax:demo.settings.tax,currency:demo.settings.currency,status,updated:Date.now(),extras:[],lines:lines.map(([desc,unit,q,price])=>({...freshLine(),desc,unit,q,price}))};
+if(COUNT.includes(status))j.original=clone({lines:j.lines,client:j.client,phone:j.phone,address:j.address,number:j.number,date:j.date,margin:j.margin,rate:j.rate,tax:j.tax,currency:j.currency});
+demo.jobs.push(j);
+return j
+};
+let piso=make(1,"Piso","En marcha",[["Colocar cerámica","m²","40","1,000"],["Quitar el piso viejo","m²","40","250"]]);
+make(2,"Escaleras","Enviado",[["Escalera de hormigón","ud","1","30,000"]],old);
+let p={id:uid(),name:"Albañil de ejemplo",rate:"2,000",mode:"dia"};
+demo.workers.push(p);
+demo.hours.push({id:uid(),worker:p.id,job:piso.id,date:today(),hours:"5",rate:"2,000",unit:"dia"});
+demo.payments.push({id:uid(),worker:p.id,date:today(),amount:"4,000",note:"Adelanto"});
+demo.expenses.push({id:uid(),date:today(),job:piso.id,category:"Materiales",concept:"Cerámica y pegamento",amount:"20,000"})
+}
+isDemo=true;
+filterJob="";
+filterMonth=today().slice(0,7);
+resetSearch();
+origin="preventivos";
+if(demo.works.length)go("work",demo.works[0].id);else go("home")
+}
+function exitDemo(){
+isDemo=false;
+let c=context;
+context=null;
+if(c){
+current=c.current;
+step=c.step;
+origin=c.origin;
+filterJob=c.filterJob;
+filterMonth=c.filterMonth;
+search=c.search;
+statusFilter=c.statusFilter;
+order=c.order;
+helpReturn=c.helpReturn;
+if(c.page==="help"){
+page="help";
+render();
+window.scrollTo(0,0)
+}else go(c.page)
+}else{filterJob="";resetSearch();go("home")}
+}
+function clientView(j){
+if(!ready(j)){toast("Completa el presupuesto primero.");return}
+let c=calculate(j),m=n=>money(n,j.currency),s=settings(),container=$("client");
+for(let id of ["app","head","nav","warning","toast"])$(id).hidden=true;
+container.hidden=false;
+container.replaceChildren();
+let paper=el("article","paper");
+let head=block("dochead",block("brand",el("div","mark","JV"),el("h2","",s.name)));
+if(s.contact.trim())head.append(el("div","contact",s.contact));
+if(isDemo)head.append(el("div","kicker","EJEMPLO · SIN VALIDEZ"));
+paper.append(head,el("div","kicker","Presupuesto"),title(j.number),el("p","muted","Fecha · "+dateText(j.date)),block("rule",el("h3","",j.client),el("p","",j.address)));
+if(j.phone.trim())paper.append(el("p","",j.phone));
+if(j.phase&&j.phase!=="Obra completa")paper.append(line("Trabajo",j.phase));
+paper.append(section("Trabajos incluidos"));
+j.lines.forEach((l,i)=>{
+let r=c.rows[i],sale=c.selling[i],unit=mul(sale,1000,r.q),approx=mul(unit,r.q,1000)!==sale;
+let info=num(l.q)+" "+l.unit+" × "+(approx?"≈ ":"")+m(unit);
+paper.append(block("docitem",el("h3","",l.desc),block("line",el("span","muted",info),el("strong","money",m(sale)))))
+});
+if(j.extras.length){
+paper.append(section("Trabajos adicionales"));
+for(let e of j.extras)paper.append(block("docitem",el("h3","",e.desc),block("line",el("span","muted",dateText(e.date)),el("strong","money",m(cents(e.price))))))
+}
+let totals=block("summary total");
+if(j.extras.length)totals.append(line("Presupuesto original sin "+j.tax,m(c.base)),line("Trabajos adicionales",m(c.extras)));
+totals.append(line("Subtotal",m(c.sale)),line(j.tax+" · "+num(j.rate)+" %",m(c.tax)),line("Total",m(c.total),"rule big"));
+paper.append(totals);
+let back=btn("‹ Volver",()=>{render();window.scrollTo(0,0)});
+let print=btn("Imprimir / PDF",()=>window.print(),"primary");
+let share=btn(navigator.share?"Compartir":"Copiar",async()=>{
+let text=paper.innerText;
+if(navigator.share){
+try{await navigator.share({title:"Presupuesto "+j.number,text});return}catch(e){if(e.name==="AbortError")return}
+}
+try{
+await navigator.clipboard.writeText(text);
+toast("Presupuesto copiado.")
+}catch(e){
+let area=el("textarea");
+area.readOnly=true;
+area.value=text;
+area.setAttribute("aria-label","Texto del presupuesto");
+area.style.minHeight="200px";
+let old=$("copyArea");
+if(old)old.remove();
+let box=block("card",el("p","","Selecciona y copia el presupuesto."),area,btn("Cerrar",()=>box.remove()));
+box.id="copyArea";
+container.prepend(box);
+area.focus();
+area.select();
+try{if(document.execCommand("copy"))toast("Presupuesto copiado.")}catch(e){}
+}
+});
+let bar=actions(back,share,print);
+if(j.status==="Borrador"&&j.id&&data().jobs.some(x=>x.id===j.id)){
+let sent=btn("Ya se lo envié",()=>{let o=data().jobs.find(x=>x.id===j.id);o.status="Enviado";o.sent=today();update(o);render();window.scrollTo(0,0);toast("Marcado como enviado. Te aviso si pasan 7 días.")});
+bar.append(sent)
+}
+container.append(bar,paper);
+window.scrollTo(0,0)
+}
+render();
+</script>
+<script>
+"use strict";
+/* EL AYUDANTE. Comun a todas las apps: la charla, la IA del telefono y sus limites.
+   Cada app trae su lista de HERRAMIENTAS: que sabe hacer, como se pide y que hace. Fuera de esa lista no hay nada.
+   La IA solo elige una herramienta y copia los datos. No escribe respuestas, no hace cuentas y no guarda nada: eso lo hace la app, con un si. */
+const AY={app:null,charla:[],espera:null,turno:0,pide:new Map(),caja:null};
+const llano=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^\p{L}\d.,:$ ]/gu," ").replace(/\s+/g," ").trim();
+const UNOS={un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100,ciento:100,doscientos:200,trescientos:300,cuatrocientos:400,quinientos:500,seiscientos:600,setecientos:700,ochocientos:800,novecientos:900};
+/* Todos los numeros que hay en una frase, en cifras o en letras. 1,500 y 1.500 son mil quinientos; 5 mil son cinco mil. */
+function numeros(t){
+  let p=llano(t).replace(/\$/g," ").replace(/\brd\b/g," ").replace(/\b(dias?|horas?) y (medi[oa])\b/g,"y $2 $1").replace(/\bun y medio\b/g,"1 y medio").replace(/\buna y media\b/g,"1 y media").split(" "),sale=[],n=null,parte=0,hay=false;
+  let cierra=()=>{if(hay)sale.push((n||0)+parte);n=null;parte=0;hay=false};
+  p.forEach((x,i)=>{
+    x=x.replace(/[.,:]+$/,"");
+    if(/^\d+:\d+$/.test(x)){cierra();return}
+    let c=/^\d{1,3}([.,]\d{3})+$/.test(x)?+x.replace(/[.,]/g,""):/^\d+([.,]\d{1,2})?$/.test(x)?+x.replace(",","."):null;
+    if(c!==null){cierra();parte=c;hay=true}
+    else if(x==="mil"){n=(n||0)+(parte||1)*1000;parte=0;hay=true}
+    else if(/^(millon|millones)$/.test(x)){n=((n||0)+(parte||1))*1e6;parte=0;hay=true}
+    else if(x in UNOS&&!(/^(un|una|uno)$/.test(x)&&!/^(mil|millon|dia|hora|semana)/.test(p[i+1]||"")&&!hay))parte+=UNOS[x],hay=true;
+    else if(x==="medio"||x==="media"){if(hay&&p[i-1]==="y")parte+=.5;else{cierra();parte=.5;hay=true}}
+    else if(!(x==="y"&&hay))cierra()
+  });
+  cierra();
+  return sale
+}
+/* El dato de la IA vale solo si Jose lo ha dicho. Si no, se busca en su frase; y si hay dudas, se pregunta. */
+function cifra(dice,texto){
+  let hay=numeros(texto),d=numeros(dice);
+  if(d.length===1&&hay.includes(d[0]))return d[0];
+  return hay.length===1?hay[0]:null
+}
+const DIAS=["domingo","lunes","martes","miercoles","jueves","viernes","sabado"];
+/* «mañana a las 8», «el viernes», «en 2 horas», «el 15», «pasado mañana por la tarde». */
+function fecha(t,ahora=new Date()){
+  let x=" "+llano(t)+" ",d=new Date(ahora),m,dia=false;
+  if(m=x.match(/ (?:en|dentro de) (?:unos? |unas )?(\S+) (minuto|hora|dia|semana)s? /)){
+    let n=numeros(m[1]==="un"||m[1]==="una"?"1":m[1])[0];if(!n)return null;
+    if(m[2]==="minuto"||m[2]==="hora")return new Date(+d+n*(m[2]==="hora"?36e5:6e4));
+    d.setDate(d.getDate()+n*(m[2]==="semana"?7:1));dia=true
+  }
+  let manana=/ (?:por|de|en) la manana /.test(x),y=x.replace(/ (?:por|de|en) la manana /," ");
+  if(/ pasado manana /.test(y)){d.setDate(d.getDate()+2);dia=true}
+  else if(/ manana /.test(y)){d.setDate(d.getDate()+1);dia=true}
+  else if(/ hoy | esta (?:tarde|noche) /.test(y))dia=true;
+  else{
+    let i=DIAS.findIndex(q=>new RegExp(" "+q+" ").test(y));
+    if(i>=0){d.setDate(d.getDate()+((i-d.getDay()+7)%7||7));dia=true}
+    else if(m=y.match(/ (?:el|dia) (?:dia )?(\d{1,2})(?: de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))? /)){
+      let n=+m[1];if(n<1||n>31)return null;
+      if(m[2])d.setMonth(["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"].indexOf(m[2]),n);else d.setDate(n);
+      if(d<ahora&&d.toDateString()!==ahora.toDateString())m[2]?d.setFullYear(d.getFullYear()+1):d.setMonth(d.getMonth()+1);dia=true
+    }
+  }
+  let h=null,min=0;
+  if(m=y.match(/ (?:a las?|las?) (\d{1,2})(?::(\d{2}))?(?: y (media|cuarto))? ?(am|pm|a\.? ?m|p\.? ?m)?/)){
+    h=+m[1];min=m[2]?+m[2]:m[3]==="media"?30:m[3]==="cuarto"?15:0;
+    if(h>23||min>59)return null;
+    if(/^p/.test(m[4]||"")||/ (?:de|por) la (?:tarde|noche)/.test(x)){if(h<12)h+=12}
+    else if(!/^a/.test(m[4]||"")&&!manana&&h>=1&&h<=6)h+=12
+  }else if(/ mediodia /.test(x))h=12;
+  else if(/ tarde /.test(x))h=16;else if(/ noche /.test(x))h=20;
+  if(h===null&&!dia)return null;
+  d.setHours(h===null?8:h,min,0,0);
+  if(d<=ahora){if(dia&&h===null&&d.toDateString()===ahora.toDateString())return new Date(+ahora+36e5);if(dia)return null;d.setDate(d.getDate()+1)}
+  return d
+}
+function cuandoTexto(d,ahora=new Date()){
+  let a=new Date(ahora);a.setHours(0,0,0,0);let b=new Date(d);b.setHours(0,0,0,0);let n=Math.round((b-a)/864e5),h=d.getHours(),hh=(h%12||12)+(d.getMinutes()?":"+String(d.getMinutes()).padStart(2,"0"):"");
+  let q=n===0?"hoy":n===1?"mañana":["el domingo","el lunes","el martes","el miércoles","el jueves","el viernes","el sábado"][d.getDay()]+" "+d.getDate();
+  return q+(hh==="1"||hh.startsWith("1:")?" a la ":" a las ")+hh+(h<12?" de la mañana":h===12?" del mediodía":h<19?" de la tarde":" de la noche")
+}
+/* A quien se refiere: por nombre entero, por una palabra o con una letra cambiada. */
+function busca(lista,nombre,de=x=>x.name){
+  let q=llano(nombre).replace(/\b(el|la|los|las|de|del|don|dona|senor|senora|sr|sra|casa|obra|lo)\b/g," ").replace(/[.,:]/g," ").split(" ").filter(x=>x.length>1);
+  if(!q.length)return [];
+  let casi=(a,b)=>{if(a===b)return true;if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false;let i=0;while(a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)};
+  let nota=x=>{let w=llano(de(x)).split(" ");return q.filter(a=>w.some(b=>casi(a,b))).length},m=Math.max(0,...lista.map(nota));
+  return m?lista.filter(x=>nota(x)===m):[]
+}
+/* Las ordenes que recibe la IA salen de la lista de herramientas: nadie las escribe aparte. */
+function ordenIA(app){
+  return "Eres el ayudante de "+app.que+". Solo sirves para esta app. No haces cuentas: las hace la app.\nLee el mensaje de "+app.usuario+" y contesta SOLO con un JSON de una línea. Elige una \"accion\":\n"
+    +Object.entries(app.herramientas).map(([k,h])=>k+": "+h.cuando+(h.campos?". Campos: "+h.campos:"")).join("\n")
+    +"\notra: saluda, o pide algo que no es de esta app\nCopia los nombres y los números como los dice él. Si no dice un dato, ponlo vacío \"\". No inventes nada. Las preguntas no se apuntan: se contestan con ver o ayuda.\nEjemplos:\n"
+    +Object.entries(app.herramientas).flatMap(([k,h])=>(h.ejemplos||[]).map(([t,d])=>JSON.stringify(t)+" -> "+JSON.stringify({accion:k,...d}))).join("\n")+'\n"cuéntame un chiste" -> {"accion":"otra"}'
+}
+function leeIA(app,r){
+  let m=String(r).replace(/<think>[\s\S]*?<\/think>/g,"").match(/\{[^{}]*\}/),d;
+  try{d=JSON.parse(m[0])}catch(e){return null}
+  if(!d||typeof d!=="object")return null;
+  let a=llano(d.accion).replace(/ /g,"_");
+  a=a==="otra"?a:Object.keys(app.herramientas).find(k=>k===a)||Object.keys(app.herramientas).find(k=>a.includes(k));
+  if(!a)return null;
+  let s={accion:a};for(let [k,v] of Object.entries(d))if(k!=="accion"&&["string","number"].includes(typeof v))s[k]=String(v).slice(0,200);
+  return s
+}
+/* Sin IA (o mientras se baja): las frases mas claras se entienden por sus palabras. */
+function aOjo(app,t){
+  let x=llano(t);
+  for(let [k,h] of Object.entries(app.herramientas))if(h.ojo){let d=h.ojo(x,t);if(d)return {accion:k,...d}}
+  return {accion:"otra"}
+}
+
+/* ---- la charla ---- */
+const mv=()=>typeof Movil==="undefined"?null:Movil;
+const estadoIA=()=>{try{return mv()?JSON.parse(mv().ia()):{estado:"sin"}}catch(e){return {estado:"sin"}}};
+const GUARDA="ayudante.charla.v1";
+function guardaCharla(){try{localStorage.setItem(GUARDA,JSON.stringify(AY.charla.slice(-60).map(m=>({q:m.q,t:m.t}))))}catch(e){}}
+function dice(t,botones,o={}){
+  AY.charla.push({q:"a",t,botones:botones||null});guardaCharla();pintaCharla();
+  if(o.voz!==false&&AY.hablo&&mv())mv().hablar(t.replace(/\n/g,". "));AY.hablo=false
+}
+function pintaCharla(){
+  let c=AY.caja;if(!c||!c.isConnected)return;
+  c.replaceChildren(...AY.charla.map((m,i)=>{
+    let n=el("div",m.q==="a"?"ay-m":"ay-m ay-yo");n.append(...String(m.t).split("\n").map(p=>el("p","",p)));
+    if(m.botones&&i===AY.charla.length-1)n.append(actions(...m.botones.map(([t,f,cl])=>btn(t,()=>{m.botones=null;f()},cl||""))));
+    return n
+  }));
+  if(AY.piensa)c.append(el("div","ay-m ay-piensa","Un momento…"));
+  window.scrollTo(0,document.body.scrollHeight)
+}
+function pregunta(t,datos,sigue){AY.espera={sigue,datos};dice(t)}
+function propone(t,hacer,si="Sí, apúntalo"){
+  AY.propuesta=hacer;
+  dice(t,[[si,()=>{AY.charla.push({q:"y",t:"Sí"});acepta()},"primary"],["No",()=>{AY.charla.push({q:"y",t:"No"});rechaza()}]])
+}
+function acepta(){let h=AY.propuesta;AY.propuesta=null;if(!h)return;let r=h();if(r)dice(r.t||r,r.botones)}
+function rechaza(){AY.propuesta=null;AY.espera=null;dice("No lo apunto. Dímelo otra vez como quieras.")}
+const SI=/^(si|sii+|claro|dale|vale|ok|okey|correcto|eso|eso es|perfecto|apuntalo|asi es|exacto|bien|ta bien|esta bien|hazlo|si apuntalo|si por favor)[.!, ]*$/,NO=/^(no|nop|cancela|dejalo|olvidalo|mal|asi no)[.!, ]*$/;
+async function oye(t,hablado){
+  t=t.trim().slice(0,1500);if(!t)return;
+  AY.hablo=!!hablado;if(mv())mv().callar();
+  AY.charla.push({q:"y",t});for(let m of AY.charla)m.botones=m===AY.charla.at(-1)?m.botones:null;guardaCharla();
+  let x=llano(t);
+  if(AY.propuesta){if(SI.test(x))return acepta();if(NO.test(x))return rechaza();AY.propuesta=null}
+  if(AY.espera){
+    let e=AY.espera;AY.espera=null;
+    if(NO.test(x)||/^(nada|cancela)/.test(x))return rechaza();
+    if(await e.sigue(t,e.datos)!==false)return
+  }
+  let d=null;
+  if(estadoIA().estado==="lista"){
+    AY.piensa=true;pintaCharla();
+    try{d=leeIA(AY.app,await pideIA(ordenIA(AY.app),t))}catch(e){}
+    AY.piensa=false
+  }
+  d??=aOjo(AY.app,t);
+  let h=AY.app.herramientas[d.accion];
+  if(!h||/^(hola|buen|saludos|que tal|klk)\b/.test(x)&&x.length<30)return dice(/^(hola|buen|saludos|que tal|klk)/.test(x)?AY.app.saludo():AY.app.fuera);
+  if(/^(gracias|muchas gracias)/.test(x))return dice("A ti. Aquí estoy.");
+  try{h.hacer(d,t)}catch(e){dice("No he podido hacerlo. No he cambiado nada. Dímelo de otra manera.")}
+}
+function pideIA(orden,texto){
+  return new Promise((si,no)=>{let id=++AY.turno,r=setTimeout(()=>{AY.pide.delete(id);no(Error("tarda"))},120000);AY.pide.set(id,d=>{clearTimeout(r);AY.pide.delete(id);d.error?no(Error(d.error)):si(d.texto)});mv().preguntar(id,orden,texto)})
+}
+if(typeof window!=="undefined")window.alMovil=(que,d)=>{
+  if(que==="respuesta")AY.pide.get(d.id)?.(d);
+  if(que==="oido"){if(d.error)toast(d.error);else if(d.texto){go("home");oye(d.texto,true)}}
+  if(que==="guardado")toast(d.bien?"Copia guardada.":"No se ha guardado la copia.")
+};
+/* La IA se baja sola la primera vez, con wifi. Mientras, la app ya sirve. */
+function barraIA(){
+  let n=block("ay-ia"),pinta=()=>{
+    if(!n.isConnected&&n.dataset.puesta)return clearInterval(r);n.dataset.puesta=1;
+    let e=estadoIA(),gb=x=>(x/1e9).toFixed(1).replace(".",",");
+    n.hidden=e.estado==="lista"||e.estado==="sin";if(n.hidden)return;
+    let p=e.total?Math.floor(e.hecho/e.total*100):0;
+    n.replaceChildren();
+    if(e.estado==="bajando"||e.estado==="comprobando")n.append(el("p","",e.estado==="bajando"?"Me estoy instalando: "+p+" % de "+gb(e.total)+" GB. Solo es esta vez. Mientras, ya puedes hablarme con frases sencillas.":"Ya casi estoy. Lo estoy comprobando…"));
+    else{
+      n.append(el("p","",e.dice||"Para entenderte mejor tengo que instalarme: "+gb(e.total)+" GB, una sola vez y gratis. Luego funciono sin internet."));
+      n.append(btn(e.hecho?"Seguir":"Instalar ayudante",()=>{if(e.wifi||confirm("No estás en wifi. Son "+gb(e.total-e.hecho)+" GB de tus datos. ¿Seguir?"))mv().bajar(!e.wifi);pinta()},"primary"))
+    }
+  },r=setInterval(pinta,1500);
+  setTimeout(pinta);return n
+}
+function charla(){
+  let caja=block("ay-hilo"),texto=el("textarea");AY.caja=caja;texto.rows=1;texto.placeholder="Dime qué ha pasado hoy…";texto.setAttribute("aria-label","Mensaje para tu ayudante");
+  let manda=()=>{let t=texto.value;texto.value="";alto();oye(t)},alto=()=>{texto.style.height="auto";texto.style.height=Math.min(texto.scrollHeight,150)+"px"};
+  texto.oninput=alto;texto.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();manda()}};
+  let pie=block("ay-pie",texto);
+  if(mv())pie.append(btn("🎤",()=>mv().escuchar(),"ay-mic"));
+  pie.lastChild.setAttribute("aria-label",mv()?"Hablar":"Mensaje");
+  let en=btn("➤",manda,"primary ay-en");en.setAttribute("aria-label","Enviar");pie.append(en);
+  append(barraIA(),caja,pie);
+  if(!AY.charla.length)AY.app.bienvenida();else pintaCharla()
+}
+function arrancaAyudante(app){
+  AY.app=app;
+  try{AY.charla=(JSON.parse(localStorage.getItem(GUARDA))||[]).filter(m=>m&&typeof m.t==="string")}catch(e){}
+  let s=el("style","",`.ay-hilo{padding-bottom:150px}.ay-m{max-width:88%;margin:0 0 16px;font-size:18px}.ay-m p{margin:0 0 6px}.ay-yo{margin-left:auto;width:fit-content;background:var(--raised);border-radius:18px;padding:11px 16px}.ay-yo p{margin:0}.ay-piensa{color:var(--muted)}.ay-ia{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 18px}.ay-ia p{margin:0 0 10px}.ay-ia p:last-child{margin:0}.ay-pie{position:fixed;z-index:4;left:12px;right:12px;bottom:calc(var(--ay-nav,84px) + 10px);max-width:930px;margin:auto;display:flex;gap:8px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:8px}.ay-pie textarea{flex:1;background:none;border:0;outline:0;resize:none;min-height:46px;padding:11px 10px;font-size:18px}.ay-pie button{width:48px;height:48px;padding:0;border-radius:50%;flex:none;font-size:20px}`);
+  document.head.append(s);
+  if(mv()){
+    window.print=()=>mv().imprimir(document.querySelector(".paper h1")?.textContent||"Presupuesto");
+    try{Object.defineProperty(navigator,"share",{configurable:true,value:async d=>mv().compartir(d.text||"")})}catch(e){}
+  }
+  window.alVolver=()=>{if(!$("client").hidden||page!=="home"){go("home");return true}return false}
+}
+if(typeof module!=="undefined")module.exports={llano,numeros,cifra,fecha,cuandoTexto,busca,ordenIA,leeIA,aOjo,AY};
+
+</script>
+<script>
+"use strict";
+/* LO QUE SABE HACER EL AYUDANTE EN LA APP DE JOSÉ. Cada herramienta usa las mismas cuentas y los mismos datos que las pantallas. */
+const plata=n=>money(Math.round(n*100)),limpia=(s,n=60)=>String(s||"").replace(/\s+/g," ").trim().slice(0,n),mayus=s=>s.replace(/(^|\s)\p{L}/gu,x=>x.toUpperCase());
+const importe=n=>formatted(Math.round(n*100),2);
+const PRES=/\b(?:me|nos) (?:pago|dio|transfirio|deposito|abono|entrego|mando|adelanto)\b/;
+const SACA=(x,re)=>(x.match(re)||[])[1]||"";
+function borra(lista,o){return ()=>{let d=data(),i=d[lista].indexOf(o);if(i<0)return "Eso ya no está.";d[lista].splice(i,1);save();return "Hecho, lo he quitado."}}
+const hecho=(t,quita)=>({t,botones:[["Deshacer",()=>{AY.charla.push({q:"y",t:"Deshacer"});dice(quita())}]]});
+function trabajador(d,t,sigue){
+  let n=limpia(d.trabajador);
+  if(!n)return pregunta("¿A quién?",d,(r)=>trabajador({...d,trabajador:r},t,sigue));
+  let l=busca(data().workers,n);
+  if(l.length===1)return sigue(l[0]);
+  if(l.length>1)return dice("¿Cuál de ellos?",l.slice(0,5).map(w=>[w.name,()=>sigue(w)]));
+  let w={id:uid(),name:mayus(n),rate:"0",mode:"dia"};
+  return sigue(w,true)
+}
+const nuevo=(w,es)=>{if(es&&!data().workers.includes(w))data().workers.push(w)};
+/* La obra: si la dice, esa; si solo hay una, esa; si no, se le pregunta con botones. */
+function donde(d,opciones,sigue,libre){
+  let l=d.obra?busca(opciones,d.obra,o=>o.n):[];
+  if(l.length===1)return sigue(l[0]);
+  if(!l.length&&(libre&&!d.obra))return sigue(null);
+  if(!opciones.length)return sigue(null);
+  if(!d.obra&&opciones.length===1)return sigue(opciones[0]);
+  dice(d.obra&&!l.length?"No encuentro esa obra. ¿Cuál es?":"¿En qué obra?",[...(l.length?l:opciones).slice(0,6).map(o=>[o.n,()=>sigue(o)]),...(libre?[["Ninguna",()=>sigue(null)]]:[])])
+}
+const obrasDe=()=>recentWorks().map(w=>({id:"w:"+w.id,w,n:workName(w)}));
+const fasesDe=()=>recent().map(j=>({id:j.id,n:jobName(j)+(data().jobs.filter(o=>o.work===j.work).length>1?" · "+phaseName(j):"")}));
+function cuanto(d,t,sigue){
+  let n=cifra(d.importe,t);
+  if(n>0)return sigue(n);
+  pregunta("¿Cuánto fue?",d,r=>{let k=numeros(r);if(k.length!==1||!(k[0]>0))return false;sigue(k[0])})
+}
+function nuevaObra(cliente,trabajo,w){
+  let d=data(),s=settings();
+  if(!w){w={id:uid(),client:cliente,phone:"",address:""};d.works.unshift(w)}
+  let j={id:uid(),work:w.id,phase:trabajo||"Obra completa",sent:"",story:"",number:nextNumber(d),client:w.client,phone:w.phone,address:w.address,date:today(),margin:"0",rate:s.rate,tax:s.tax,currency:s.currency,lines:[{...freshLine(),desc:trabajo}],extras:[],status:"Borrador",updated:Date.now()};
+  d.jobs.unshift(j);save();return j
+}
+const cobros=()=>data().cobros??=[];
+function falta(w){let t=workTotals(w,data());return (t.total||0)-add(...cobros().filter(c=>c.work===w.id).map(c=>cents(c.amount)))}
+const AYUDAS=[
+  [/whats|mand|envi|compart|pdf|imprim/,"Abre el presupuesto y toca «Vista cliente». Ahí tienes Compartir, para WhatsApp, e Imprimir o PDF.",["Ver presupuestos",()=>go("preventivos")]],
+  [/borr|quit|elimin|correg|equivoc|cambi/,"En Gastos o en Personal, cada apunte tiene Editar y Eliminar. Lo que me acabas de dictar lo quitas con Deshacer.",["Ver gastos",()=>go("expenses")]],
+  [/copia|perd|telefono nuevo|guardar/,"En Ajustes tienes Guardar una copia. Hazla de vez en cuando: tus datos solo están en este teléfono.",["Abrir ajustes",()=>go("settings")]],
+  [/itbis|impuest/,"El ITBIS se cambia en Ajustes. También lo puedes cambiar en cada presupuesto.",["Abrir ajustes",()=>go("settings")]],
+  [/presup|cotiz/,"Dime «prepárame un presupuesto para Ana de pintar la casa» y lo abro. Tú pones cantidades y precios, y yo hago las cuentas.",null],
+  [/./,"Háblame normal: «le pagué 5,000 a Pedro», «gasté 1,200 en gasolina», «avísame el viernes de cobrar» o «cuánto le debo a Miguel».",["Ver la ayuda",()=>go("help")]]];
+const JOSE={
+  que:"la app de obras de José, constructor en República Dominicana",usuario:"José",
+  fuera:"Yo solo te ayudo con tus obras: pagos, trabajo, gastos, presupuestos y recordatorios. ¿Apuntamos algo?",
+  saludo(){let d=data(),l=overdue(d);return "Hola, José. "+(l.length?"El presupuesto de "+jobName(l[0])+" lleva "+daysSince(l[0].sent)+" días sin respuesta. ¿Le escribes?":"¿Qué apuntamos?")},
+  bienvenida(){
+    AY.charla.push({q:"a",t:"Hola, José. Soy tu ayudante. Háblame como le hablas a un compañero y yo te llevo las obras."});
+    let sigue=()=>dice(data().works.length?"Dime qué ha pasado hoy. Por ejemplo: «le pagué 5,000 a Pedro».":"Empezamos por tu primera obra. ¿Para quién es y qué hay que hacer?");
+    if(mv()&&!mv().hayAvisos())dice("¿Quieres que te avise de cobros, pagos y lo que me pidas recordar?",[["Sí, avísame",()=>{mv().permisoAvisos();sigue()},"primary"],["Ahora no",sigue]]);else sigue()
+  },
+  herramientas:{
+    ver:{cuando:"pregunta algo que está en la app: cuánto debe o a quién, cuánto gana, quién le tiene que pagar, qué obras tiene",campos:'que ("deudas", "ganancia", "cobros" u "obras"), de',
+      ejemplos:[["cuánto le debo a Luis?",{que:"deudas",de:"Luis"}],["quién me debe a mí",{que:"cobros",de:""}],["cuánto le gano a lo de Carmen",{que:"ganancia",de:"Carmen"}]],
+      ojo(x,t){let de=SACA(x,/\b(?:a|de|con) (?!quien|mi\b)(?:la obra de |lo de )?(?:don |dona )?([a-z]+)[ ?.]*$/);
+        if(/\bme (?:debe|deben|falta|faltan)\b|falta(?:n)? por (?:pagar|cobrar)|por cobrar/.test(x)&&!/\bdebo\b/.test(x))return {que:"cobros",de};
+        if(/\bdebo\b/.test(x))return {que:"deudas",de};
+        if(/\b(?:gano|ganando|ganancia|ganado|dejando|beneficio)\b/.test(x))return {que:"ganancia",de};
+        if(/\b(?:que|cuantas|cuales) obras?\b|obras (?:abiertas|tengo)/.test(x))return {que:"obras",de:""}},
+      hacer(d,t){
+        let q=llano(d.que)+" "+(["deuda","ganan","cobro","obra"].some(k=>llano(d.que).includes(k))?"":llano(t)),D=data(),de=limpia(d.de||d.obra||d.trabajador||d.cliente);
+        if(/ganan/.test(q)){
+          let l=de?busca(D.works,de,workName):recentWorks().slice(0,5);if(!l.length)return dice(D.works.length?"No encuentro esa obra.":"Todavía no tienes obras.");
+          return dice(l.map(w=>{let r=workTotals(w,D);return workName(w)+": "+(r.on.length?(r.profit<0?"pierdes ":"ganas ")+money(Math.abs(r.profit))+", con "+money(r.cost)+" gastados.":"aún no hay presupuesto aceptado. Llevas gastado "+money(r.cost)+".")}).join("\n"))
+        }
+        if(/cobro/.test(q)){let l=(de?busca(D.works,de,workName):D.works).map(w=>[w,falta(w)]).filter(x=>x[1]>0);return dice(l.length?l.map(([w,n])=>workName(w)+" te debe "+money(n)+".").join("\n"):"Nadie te debe, según lo que hemos apuntado. Solo cuento presupuestos aceptados.")}
+        if(/obra/.test(q)&&!/deud/.test(q)){let l=recentWorks();return dice(l.length?"Tienes "+(l.length===1?"1 obra":l.length+" obras")+":\n"+l.slice(0,8).map(workName).join("\n"):"Todavía no tienes obras. ¿Creamos la primera?",l.length?[["Ver obras",()=>go("jobs")]]:null)}
+        let l=de?busca(D.workers,de):D.workers;if(de&&!l.length)return dice("No tengo a "+mayus(de)+" entre tus trabajadores.");
+        l=l.map(w=>[w,balance(w,D).due||0]).filter(x=>de||x[1]>0);
+        let s=l.map(([w,n])=>n>0?"A "+w.name+" le debes "+money(n)+".":n<0?"A "+w.name+" le has adelantado "+money(-n)+".":"A "+w.name+" no le debes nada.");
+        if(l.length>1&&!de)s.push("En total, "+money(add(...l.map(x=>x[1])))+".");
+        dice(s.join("\n")||"No le debes nada a nadie.")
+      }},
+    ayuda:{cuando:"pregunta cómo se hace o se usa algo de la app, o no entiende algo",campos:"tema",ejemplos:[["cómo cambio un precio?",{tema:"cambiar un precio"}],["no sé cómo se manda por whatsapp",{tema:"enviar por whatsapp"}]],
+      ojo(x){return /^(?:como (?:se|puedo|hago|mando|borro|cambio|envio)|no (?:entiendo|se) como|ayuda|que (?:sabes|puedes) hacer)/.test(x)?{tema:x}:null},
+      hacer(d,t){let a=AYUDAS.find(a=>a[0].test(llano(t+" "+(d.tema||""))));dice(a[1],a[2]?[a[2]]:null)}},
+    recordar:{cuando:"quiere que le avises o que no se le olvide algo",campos:"texto, cuando",ejemplos:[["avísame el lunes de comprar varilla",{texto:"comprar varilla",cuando:"el lunes"}]],
+      ojo(x,t){if(!/\b(?:recuerda|recuerdame|recordar|avisa|avisame|acuerdame|no se me olvide)\b/.test(x))return null;return {texto:t.replace(/^.*?(?:recu[eé]rdame|av[ií]same|acu[eé]rdame|no se me olvide|av[ií]sa|recuerda)\s*/i,""),cuando:t}},
+      hacer(d,t){
+        let que=limpia(d.texto,160).replace(/^(?:de|que) /,"")||limpia(t,160),pone=f=>{
+          propone("Te aviso "+cuandoTexto(f)+": «"+que+"». ¿Sí?",()=>{let id="r"+uid();if(mv())mv().recordar(id,+f,"José, recuerda",que);return mv()?{t:"Hecho. Te aviso "+cuandoTexto(f)+(mv().hayAvisos()?".":", pero antes tienes que dejarme avisarte."),botones:[...(mv().hayAvisos()?[]:[["Permitir avisos",()=>mv().permisoAvisos(),"primary"]]),["Quitar aviso",()=>{mv().olvidar(id);dice("Aviso quitado.")}]]}:"Aquí no puedo avisarte: eso lo hace la app instalada en el teléfono."},"Sí, avísame")};
+        let f=fecha(t)||fecha(d.cuando);if(f)return pone(f);
+        pregunta("¿Cuándo te aviso?",d,r=>{let f=fecha(r)||fecha("a las "+r);if(!f)return false;pone(f)})
+      }},
+    cobro:{cuando:"un cliente le ha pagado a José",campos:"cliente, importe",ejemplos:[["Carmen me dio 10,000",{cliente:"Carmen",importe:"10,000"}]],
+      ojo(x){return PRES.test(x)&&numeros(x).length?{cliente:SACA(x,/^(?:hoy |ayer |ya )?(?:don |dona |el senor |la senora )?([a-z]+(?: [a-z]+)?) (?:me|nos) /)}:null},
+      hacer(d,t){cuanto(d,t,n=>donde({obra:d.cliente||d.obra||d.trabajador},obrasDe(),o=>{
+        if(!o)return dice("No tengo a ese cliente. Dime primero la obra: para quién es y qué hay que hacer.");
+        propone(workName(o.w)+" te ha pagado "+plata(n)+", hoy. ¿Lo apunto?",()=>{let c={id:uid(),work:o.w.id,date:today(),amount:importe(n),note:""};cobros().push(c);save();let f=falta(o.w);return hecho("Apuntado."+(f>0?" Le falta por pagarte "+money(f)+".":""),()=>{data().cobros=cobros().filter(x=>x!==c);save();return "Hecho, lo he quitado."})})
+      }))}},
+    pago:{cuando:"José le ha pagado dinero a un trabajador",campos:"trabajador, importe, obra",ejemplos:[["le di 2,500 a Luis por lo de la escalera",{trabajador:"Luis",importe:"2,500",obra:"escalera"}]],
+      ojo(x){return /\b(?:le |les )?(?:pague|di|abone|adelante|transferi|dale|ponle)\b/.test(x)&&numeros(x).length&&!/\b(?:dia|dias|hora|horas)\b/.test(x)&&/\ba (?!la\b|las\b|los\b)[a-z]/.test(x)?{trabajador:SACA(x,/\ba (?:mi |el )?([a-z]{3,}(?: (?!por|de|en|para|ya|hoy|ayer|le)[a-z]{3,})?)/)}:null},
+      hacer(d,t){trabajador(d,t,(w,es)=>cuanto(d,t,n=>propone((es?"No tenía a "+w.name+". Lo añado y apunto":"Apunto")+" que le pagaste "+plata(n)+" a "+w.name+", hoy. ¿Sí?",()=>{
+        nuevo(w,es);let p={id:uid(),worker:w.id,date:today(),amount:importe(n),note:limpia(d.obra?"Obra: "+d.obra:"",80)};data().payments.push(p);save();let b=balance(w,data()).due;
+        return hecho("Apuntado. "+(b>0?"Le debes todavía "+money(b)+".":b<0?"Con esto le has adelantado "+money(-b)+".":"Estáis en paz."),borra("payments",p))
+      })))}},
+    jornada:{cuando:"un trabajador ha trabajado días u horas",campos:'trabajador, cantidad, unidad ("dia" u "hora"), obra',ejemplos:[["Luis trabajó 2 días donde Carmen",{trabajador:"Luis",cantidad:"2",unidad:"dia",obra:"Carmen"}]],
+      ojo(x){let m=x.match(/\b(dia|hora)s?\b/);return m&&/\b(?:trabajo|trabajaron|hizo|ponle|apuntale|echo|metio|estuvo)\b/.test(x)?{trabajador:SACA(x,/\bponle .* a ([a-z]+)/)||SACA(x,/^(?:hoy |ayer )?([a-z]+)/),unidad:m[1],obra:SACA(x,/\b(?:casa|obra|lo|donde) (?:de )?(?:don )?([a-z]+)[ .]*$/)}:null},
+      hacer(d,t){
+        let u=/hora/.test(llano(d.unidad))||!d.unidad&&/\bhoras?\b/.test(llano(t))?"hora":"dia",n=cifra(d.cantidad,t);
+        if(!(n>0)){if(u==="dia"&&!numeros(t).length)n=1;else return pregunta("¿Cuántos "+(u==="dia"?"días":"horas")+"?",d,r=>{let k=numeros(r);if(k.length!==1)return false;this.hacer({...d,cantidad:String(k[0]),unidad:u},"trabajó "+k[0])})}
+        trabajador(d,t,(w,es)=>{
+          let sigue=tarifa=>donde(d,fasesDe(),o=>{
+            if(!o)return dice("Primero dime la obra: para quién es y qué hay que hacer.");
+            let c=[n===1?"1 "+(u==="dia"?"día":"hora"):String(n).replace(".",".")+" "+(u==="dia"?"días":"horas")];
+            propone((es?"No tenía a "+w.name+". Lo añado y apunto ":"Apunto a ")+w.name+" "+c+" en "+o.n+", a "+plata(tarifa)+": son "+plata(n*tarifa)+". ¿Sí?",()=>{
+              nuevo(w,es);if(!cents(w.rate)){w.rate=importe(tarifa);w.mode=u}
+              let h={id:uid(),worker:w.id,unit:u,rate:importe(tarifa),date:today(),job:o.id,hours:formatted(Math.round(n*1000),3)};data().hours.push(h);save();return hecho("Apuntado. A "+w.name+" le debes "+money(Math.max(0,balance(w,data()).due))+".",borra("hours",h))})
+          });
+          if(w.mode===u&&cents(w.rate))return sigue(cents(w.rate)/100);
+          pregunta("¿Cuánto cobra "+w.name+" por "+(u==="dia"?"día":"hora")+"?",d,r=>{let k=numeros(r);if(k.length!==1||!(k[0]>0))return false;sigue(k[0])})
+        })
+      }},
+    presupuesto:{cuando:"quiere preparar o cotizar un presupuesto",campos:"cliente, trabajo",ejemplos:[["prepárame un presupuesto para Carmen de pintar la casa",{cliente:"Carmen",trabajo:"pintar la casa"}]],
+      ojo(x,t){return /\b(?:presupuesto|cotizar|cotizacion|cotizame)\b/.test(x)?{cliente:SACA(t,/\bpara (?:el señor |la señora |don |doña )?(\p{Lu}\p{L}+(?: \p{Lu}\p{L}+)?)/u),trabajo:SACA(t,/\b(?:de|para) (\p{Ll}[\p{L} \d]+)$/u)}:null},
+      hacer(d){let c=mayus(limpia(d.cliente)),w=busca(data().works,c,workName)[0];if(!c)return pregunta("¿Para quién es el presupuesto?",d,r=>{this.hacer({...d,cliente:r})});
+        propone("Preparo un presupuesto para "+(w?workName(w):c)+(d.trabajo?": "+limpia(d.trabajo,120):"")+". ¿Sí?",()=>{let j=nuevaObra(c,limpia(d.trabajo,120),w);origin="preventivos";return {t:"Ya lo tienes abierto. Pon cantidades y precios, que yo hago las cuentas.",botones:[["Abrir el presupuesto",()=>go("edit",j.id,1),"primary"]]}},"Sí, prepáralo")}},
+    gasto:{cuando:"José ha gastado o comprado: material, ferretería, gasolina, herramientas",campos:"concepto, importe, obra",ejemplos:[["pagué 900 de tornillos para lo de Carmen",{concepto:"tornillos",importe:"900",obra:"Carmen"}]],
+      ojo(x,t){return /\b(?:compre|gaste|gasto|pague|costo|costaron)\b/.test(x)&&numeros(x).length?{concepto:SACA(x,/\b(?:en|de) (?!lo\b|la obra)([a-z ]+?)(?: por| para| de lo|$)/)||SACA(x,/\b(?:compre|pague)(?: \d+)? ([a-z ]+?)(?: por| para|,|$)/),obra:SACA(x,/\b(?:obra de|lo de|casa de) (?:la |el )?(?:don |dona )?([a-z]+)/)}:null},
+      hacer(d,t){let c=limpia(d.concepto,80)||"Compra";cuanto(d,t,n=>donde(d,obrasDe(),o=>{let k=llano(c);propone("Gasto de "+plata(n)+" en "+c+(o?", obra de "+o.n:", sin obra")+", hoy. ¿Lo apunto?",()=>{
+        let e={id:uid(),concept:mayus(c[0])+c.slice(1),category:/gasolin|combust|gasoil|transport|flete|camion|peaje/.test(k)?"Transporte":/herramient|taladro|pulidora|martillo/.test(k)?"Herramientas":/comida|almuerzo|telefono|luz\b/.test(k)?"Gastos generales":"Materiales",amount:importe(n),date:today(),job:o?o.id:""};data().expenses.push(e);save();return hecho("Apuntado.",borra("expenses",e))})},true))}},
+    obra:{cuando:"tiene un cliente nuevo o empieza una obra nueva",campos:"cliente, trabajo",ejemplos:[["me salió un trabajo donde Carmen, un techo",{cliente:"Carmen",trabajo:"techo"}]],
+      ojo(x,t){return /\b(?:cliente nuevo|nuevo cliente|obra nueva|nueva obra|empezamos|empiezo|me salio)\b/.test(x)?{cliente:SACA(t,/(?:de los |de |para |donde |nuevo,? )(\p{Lu}\p{L}+(?: \p{Lu}\p{L}+)?)/u),trabajo:SACA(t,/,\s*(?:quiere )?([^,]+)$/)}:null},
+      hacer(d){let c=mayus(limpia(d.cliente));if(!c)return pregunta("¿Para quién es la obra?",d,r=>{this.hacer({...d,cliente:r})});
+        propone("Obra nueva: "+c+(d.trabajo?", "+limpia(d.trabajo,120):"")+". ¿La creo?",()=>{let j=nuevaObra(c,limpia(d.trabajo,120));origin="jobs";return {t:"Creada. Ya puedo apuntarle gastos y trabajo. ¿Quieres preparar el presupuesto?",botones:[["Preparar presupuesto",()=>go("edit",j.id,1),"primary"]]}},"Sí, créala")}}
+  }
+};
+/* Los avisos que salen solos: presupuestos sin respuesta y, los sabados, lo que debe a su gente. */
+function avisosJose(){
+  let m=mv();if(!m||isDemo)return;
+  let puestos=JSON.parse(m.recordatorios()),d=data(),quiero={};
+  for(let j of d.jobs)if(j.status==="Enviado"&&j.sent){let f=new Date(j.sent+"T09:00");f.setDate(f.getDate()+8);if(+f>Date.now())quiero["p"+j.id]=[+f,"Presupuesto sin respuesta",jobName(j)+" no te ha contestado en 8 días. ¿Le escribes?"]}
+  let debe=d.workers.map(w=>[w.name,balance(w,d).due||0]).filter(x=>x[1]>0);
+  if(debe.length)quiero.sabado=[+fecha("el sabado a las 8 am"),"Hoy toca pagar",debe.slice(0,4).map(([n,x])=>n+": "+money(x)).join(" · ")];
+  for(let k in puestos)if(!k.startsWith("r")&&!quiero[k])m.olvidar(k);
+  for(let k in quiero)m.recordar(k,...quiero[k])
+}
+if(typeof module!=="undefined")module.exports=JOSE;
+else{
+  arrancaAyudante(JOSE);
+  home=charla;
+  {let antes=save;save=()=>{antes();try{avisosJose()}catch(e){}}}
+  if(mv())download=(c,n)=>mv().guardar(n,c);
+  render()
+}
+
+</script>
+</body>
+</html>
