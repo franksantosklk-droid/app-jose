@@ -28,6 +28,11 @@ def foto(n): open(f"/tmp/s/{n}.png", "wb").write(subprocess.run(["adb", "exec-ou
 def abre():
     adb("shell", "am", "start", "-W", "-n", f"{ID}/app.ayudante.Principal"); time.sleep(8); pid = adb("shell", "pidof", ID); adb("forward", "tcp:9333", f"localabstract:webview_devtools_remote_{pid}"); di("pid", pid); return pid
 di(adb("shell", "cat /proc/meminfo | head -1"), adb("shell", "dumpsys package com.google.android.webview | grep versionName"))
+for i in range(30):
+    if "1 received" in adb("shell", "ping -c1 -W3 huggingface.co"): break
+    if i % 10 == 9: adb("shell", "svc wifi disable; sleep 3; svc wifi enable")
+    time.sleep(3)
+di("red tras", i, "intentos:", adb("shell", "ping -c1 -W3 huggingface.co | tail -2"))
 adb("shell", "pm", "grant", ID, "android.permission.POST_NOTIFICATIONS"); abre(); foto("1")
 if True:
     pag = Pagina
@@ -37,7 +42,7 @@ if True:
         ok(False, f"no contesta al abrir: {x}"); print(REG(9000)); adb("shell", "am", "force-stop", ID); abre(); foto("1b"); m = pag()
     ok("ayudante" in m.evaluate("document.body.innerText"), "la app abre"); ia = lambda: json.loads(m.evaluate("Movil.ia()")); di("IA:", ia())
     m.evaluate("Movil.bajar(true)"); time.sleep(20); foto("2")
-    while time.time() - T0 < 1500 and ia()["estado"] in ("bajando", "comprobando"): di(ia()["estado"], ia()["hecho"] // 10**6, "MB"); time.sleep(30)
+    while time.time() - T0 < 1500 and ia()["estado"] in ("bajando", "comprobando"): di(ia()["estado"], ia()["hecho"] // 10**6, "MB"); time.sleep(30); ia()["estado"] == "falla" and m.evaluate("Movil.bajar(true)"); time.sleep(1)
     ok(ia()["estado"] == "lista", "la IA se ha bajado sola y es la buena: " + str(ia()))
     def habla(t):
         a = time.time(); m.evaluate("t=>{oye(t)}", t); time.sleep(1)

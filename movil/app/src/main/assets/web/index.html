@@ -1578,7 +1578,8 @@ async function oye(t,hablado){
     let e=AY.espera;AY.espera=null;
     if(NO.test(x)||/^(nada|cancela)/.test(x))return rechaza();
     if(SI.test(x)){AY.espera=e;return dice("Eso me falta para apuntarlo. Dímelo, o di «cancela».")}
-    if(await e.sigue(t,e.datos)!==false)return
+    let otra=x.split(" ").length>3&&aOjo(AY.app,t).accion!=="otra"||/\?/.test(t);      // ha cambiado de tema: no es la respuesta
+    if(!otra&&await e.sigue(t,e.datos)!==false)return
   }
   let d=null;
   if(estadoIA().estado==="lista"){
