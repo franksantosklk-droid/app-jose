@@ -32,7 +32,7 @@ class Cerebro(private val c: Context) {
         val l = JSONArray(c.assets.open("cerebros.json").bufferedReader().readText())
         (0 until l.length()).map { l.getJSONObject(it) }.firstOrNull { it.getDouble("ram") * 1e9 <= ram }
     }
-    private val archivo get() = File(c.filesDir, "cerebro-" + elegida!!.getString("id"))
+    private val archivo get() = File(c.filesDir, "cerebro-" + elegida!!.getString("id") + ".litertlm")        // sin ese final, la IA no lo reconoce
     private val parte get() = File(c.filesDir, archivo.name + ".parte")
 
     fun wifi(): Boolean {
