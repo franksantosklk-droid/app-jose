@@ -1,0 +1,4 @@
+{"gemma-4-e2b":{"nombre":"Gemma 4 E2B","de":"Google","repo":"litert-community/gemma-4-E2B-it-litert-lm","archivo":"gemma-4-E2B-it.litertlm"},
+ "qwen2.5-1.5b":{"nombre":"Qwen 2.5 1.5B","de":"Alibaba","repo":"litert-community/Qwen2.5-1.5B-Instruct","archivo":""},
+ "lfm2.5-1.2b":{"nombre":"LFM2.5 1.2B","de":"Liquid AI","repo":"litert-community/LFM2.5-1.2B-Instruct","archivo":"LFM2.5-1.2B-Instruct_int4.litertlm"},
+ "qwen3-0.6b":{"nombre":"Qwen 3 0.6B","de":"Alibaba","repo":"litert-community/Qwen3-0.6B","archivo":"Qwen3-0.6B.litertlm"}}
