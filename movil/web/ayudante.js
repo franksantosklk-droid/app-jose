@@ -69,6 +69,14 @@ function cuandoTexto(d,ahora=new Date()){
   let q=n===0?"hoy":n===1?"mañana":["el domingo","el lunes","el martes","el miércoles","el jueves","el viernes","el sábado"][d.getDay()]+" "+d.getDate();
   return q+(hh==="1"||hh.startsWith("1:")?" a la ":" a las ")+hh+(h<12?" de la mañana":h===12?" del mediodía":h<19?" de la tarde":" de la noche")
 }
+/* Lo que ya ha pasado: ayer, antier, el lunes. Devuelve la fecha y como decirla. */
+function diaDe(t,ahora=new Date()){
+  let x=" "+llano(t)+" ",n=/ (?:anteayer|antier|antes de ayer) /.test(x)?2:/ ayer /.test(x)?1:0,m;
+  if(!n){let i=DIAS.findIndex(q=>new RegExp(" (?:el|este|pasado) "+q+" ").test(x));if(i>=0)n=(ahora.getDay()-i+7)%7||7;else if(m=x.match(/ hace (\S+) (dia|semana)s? /))n=Math.min(365,Math.floor(numeros(m[1])[0]||0)*(m[2]==="semana"?7:1))}
+  let d=new Date(ahora);d.setDate(d.getDate()-n);
+  return {iso:new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),t:n===0?"hoy":n===1?"ayer":"el "+DIAS_BIEN[d.getDay()]+" "+d.getDate()}
+}
+const DIAS_BIEN=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 /* A quien se refiere: por nombre entero, por una palabra o con una letra cambiada. */
 function busca(lista,nombre,de=x=>x.name){
   let q=llano(nombre).replace(/\b(el|la|los|las|de|del|don|dona|senor|senora|sr|sra|casa|obra|lo)\b/g," ").replace(/[.,:]/g," ").split(" ").filter(x=>x.length>1);
@@ -208,4 +216,4 @@ function arrancaAyudante(app){
   }
   window.alVolver=()=>{if(!$("client").hidden||page!=="home"){go("home");return true}return false}
 }
-if(typeof module!=="undefined")module.exports={ajusta,llano,numeros,cifra,fecha,cuandoTexto,busca,ordenIA,leeIA,aOjo,AY};
+if(typeof module!=="undefined")module.exports={diaDe,ajusta,llano,numeros,cifra,fecha,cuandoTexto,busca,ordenIA,leeIA,aOjo,AY};

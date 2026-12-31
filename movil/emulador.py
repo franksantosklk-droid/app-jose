@@ -54,7 +54,7 @@ if True:
         di("IA del teléfono:", t, "=>", r); return r
     ok('"accion"' in crudo("ayer le di cuatro mil a Wilkin"), "la IA contesta dentro del teléfono")
     ok("Rosa" in habla("me salió un trabajo donde doña Rosa, un baño completo"), "obra"); habla("sí")
-    ok("4,000" in habla("ayer le di cuatro mil a Wilkin"), "pago"); foto("3"); ok("Apuntado" in habla("sí"), "guardado")
+    ok("4,000" in (z := habla("ayer le di cuatro mil a Wilkin")) and "ayer" in z, "pago"); foto("3"); ok("Apuntado" in habla("sí"), "guardado")
     ok("3,400" in habla("se me fueron 3,400 en pintura para la casa de doña Rosa"), "gasto"); habla("sí"); ok("Wilkin" in habla("debo algo a Wilkin todavia?"), "consulta"); ok("Yo solo" in habla("qué carro me compro"), "se queda en su app")
     ok("minuto" not in habla("avísame en 1 minuto de llamar al plomero"), "aviso"); habla("sí"); foto("4"); di("avisos:", m.evaluate("Movil.recordatorios()"))
     adb("shell", "input", "keyevent", "HOME"); time.sleep(130); n = adb("shell", "dumpsys notification --noredact | grep -E 'android.(title|text)=' "); ok("plomero" in n, "el aviso salta con la app cerrada: " + n.replace("\n", " ")[:300]); adb("shell", "cmd", "statusbar", "expand-notifications"); time.sleep(2); foto("5"); adb("shell", "cmd", "statusbar", "collapse")
