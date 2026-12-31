@@ -1,0 +1,4 @@
+name: Windows
+on: {push: {branches: [ensayo]}}
+permissions: {contents: read}
+jobs: {w: {runs-on: windows-latest, timeout-minutes: 8, steps: [{uses: actions/checkout@v4}, {run: python p.py}]}}
